@@ -391,7 +391,7 @@ select.inp2.sel{appearance:none;-webkit-appearance:none;background-image:url("da
 .hd-top .lamp{margin-left:auto;position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(131,1,1,.15);display:grid;place-items:center;font-size:21px;padding:0;cursor:pointer}
 .hd-top .lamp b{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#ff9304;border:2px solid #fff}
 .hd-top .lamp.lida b{display:none}
-.hd-top .bal{position:absolute;right:0;top:56px;z-index:6;background:#830101;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 16px rgba(131,1,1,.25);cursor:pointer;animation:balin .35s ease-out;transition:opacity .4s,transform .4s}
+.hd-top .bal{position:absolute;right:0;top:56px;z-index:6;background:#830101;color:#fff;font-weight:700;font-size:13px;line-height:1.25;padding:8px 12px;border-radius:14px;white-space:normal;width:118px;text-align:center;box-shadow:0 6px 16px rgba(131,1,1,.25);cursor:pointer;animation:balin .35s ease-out;transition:opacity .4s,transform .4s}
 .hd-top .bal:before{content:"";position:absolute;right:16px;top:-6px;width:12px;height:12px;background:#830101;transform:rotate(45deg)}
 .hd-top .bal.sai{opacity:0;transform:translateY(-6px)}
 @keyframes balin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -410,6 +410,35 @@ select.inp2.sel{appearance:none;-webkit-appearance:none;background-image:url("da
 /* redes sociais */
 .info.rede .ico svg{width:24px;height:24px}
 .redes{margin:26px 16px 8px;text-align:center}
+.acts.acts4{grid-template-columns:1fr 1fr;gap:10px}
+.acts4 .act{box-shadow:none;min-height:76px}
+.acts4 .act .ico{background:#fff!important}
+.acts4 .act.t3{background:#fff4c4}.acts4 .act.t4{background:#e0f5e8}.acts4 .act.t5{background:#e8e4ff}
+.acts4 .act.qz{background:linear-gradient(110deg,#ff9304 0%,rgba(255,170,40,.75) 45%,rgba(252,211,33,.18) 100%);color:#2b0a0a;position:relative;overflow:hidden}
+.acts4 .act.qz::after{display:none}
+.acts4.brilha .act.qz::after{display:block;content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:skewX(-18deg);animation:qzbrilho 1.3s ease-in-out .6s 3;pointer-events:none}
+@keyframes qzbrilho{0%{left:-70%}70%,100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.acts4 .act.qz::after{animation:none;display:none}}
+.acts4 .act.t5{background:#e8e4ff!important}.acts4 .act.t5 .ico{color:#4b3aa8}.acts4 .act.t2{background:#e0f5e8!important}.acts4 .act.t2 .ico{color:#137a40}.acts4 .act.t4{background:#f9e1e1!important}.acts4 .act.t4 .ico{color:#830101}
+.qtag{display:inline-block;font-style:normal;background:#830101;color:#ffb340;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;margin-bottom:4px;letter-spacing:.02em}
+.acts4 .act.qz span{font-size:14px;line-height:1.15}
+.acts4 .act.qz .stack{width:58px;height:42px;margin:0}
+.acts4 .act.qz .stack .card{border-radius:10px;padding:3px}
+@keyframes qzp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,147,4,.55)}50%{transform:scale(1.035);box-shadow:0 0 0 7px rgba(255,147,4,0)}}
+.acts4 .act{flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 10px;gap:10px;font-size:14px;border-radius:18px;min-height:74px}
+.acts4 .act .ico{width:44px;height:44px;border-radius:14px}
+.acts4 .act .ico svg{width:27px;height:27px;stroke-width:1.9}
+.acts4 .act.quizX{background:linear-gradient(120deg,#ff9304,#fcd321);color:#2b0a0a;box-shadow:0 8px 20px rgba(255,147,4,.35)}
+.acts4 .act.quiz .ico{background:#830101;color:#fcd321}
+.act.quiz .ico b{font-size:24px!important}
+.acts4 .act.quiz small{display:block;font-size:11px;font-weight:800;color:#830101;margin-top:3px}
+.promo.promo-baixo{margin:18px 16px 0;padding:12px 12px 12px 16px;border-radius:20px;gap:6px}
+.promo.promo-baixo b{font-size:17px;margin:6px 0 0;line-height:1.15}
+.promo.promo-baixo small{font-size:11px;padding:2px 9px}
+.promo.promo-baixo .pill{display:none}
+.promo.promo-baixo .stack{width:92px;height:62px}
+.promo.promo-baixo .seta{flex:none;width:34px;height:34px;border-radius:50%;background:#830101;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;line-height:1}
+header.hd,header.hd.claro{padding-bottom:22px}
 .redes>span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:10px;letter-spacing:.02em}
 .redes>div{display:flex;justify-content:center;gap:14px}
 .redes a{width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:0 4px 12px rgba(131,1,1,.10);display:grid;place-items:center;color:#830101}
@@ -510,6 +539,14 @@ select.inp2.sel{appearance:none;-webkit-appearance:none;background-image:url("da
 @keyframes kpisca{50%{background:#ffd96a}}
 .kyay{text-align:center;font-size:14px;font-weight:700;color:#128c4a;margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.kfl.pisca{animation:none}}
+@font-face{font-family:'Fredoka';font-weight:500;font-display:swap;src:url(fontes/fredoka-500.woff2) format('woff2')}
+.hd h1 .sub.fd{display:block;margin-top:20px;font-family:'Fredoka',system-ui,sans-serif;font-weight:500;font-size:20px;line-height:1.3;color:#7b2d34;opacity:1}
+.hd h1 .sub.fd .fx{white-space:nowrap;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2032%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4%2020%20C%2040%208%2C%2080%2028%2C%20120%2016%20C%20150%208%2C%20175%2010%2C%20196%2014%20C%20178%2015%2C%20152%2014%2C%20122%2021%20C%2082%2031%2C%2042%2014%2C%204%2020%20Z%27%20fill%3D%27%23e8a23a%27/%3E%3C/svg%3E") no-repeat left bottom/100% 14px}
+.fdia{display:flex;width:max-content;align-items:center;gap:4px;background:#ffe3b8;color:#a34f00;font-family:'Fredoka',system-ui,sans-serif;font-size:11px;line-height:1;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 8px 3px;margin-bottom:6px}
+.fdia svg{display:block;flex:none;margin-top:-1px}
+.hd-top .lamp.pisca:not(.lida){animation:lampisca .8s ease-in-out 6.4s 2}
+@keyframes lampisca{0%,100%{transform:scale(1);box-shadow:0 4px 14px rgba(131,1,1,.15)}45%{transform:scale(1.14) rotate(-8deg);box-shadow:0 0 0 7px rgba(255,179,64,.35),0 4px 14px rgba(131,1,1,.15)}70%{transform:scale(1.08) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.hd-top .lamp.pisca{animation:none}}
 </style>
 <style id="splashcss">#splash{position:fixed;inset:0;z-index:9999;background:#830101;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 22px system-ui,sans-serif}#splash i{width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#fcd321;border-radius:50%;animation:spl .8s linear infinite}@keyframes spl{to{transform:rotate(360deg)}}</style></head>
 <body><div id="splash">Ótica Indaiá<i></i></div>
@@ -532,9 +569,7 @@ var CONFIG={
   /* A LOJA (aba do rodapé) [PREENCHER] */
   /* REDES SOCIAIS: pra tirar uma, é só apagar a linha */
   redes:[
-    {id:"insta", nome:"Instagram", texto:"@indaiaguaianases", link:"https://www.instagram.com/indaiaguaianases/"},
-    {id:"face",  nome:"Facebook",  texto:"Ótica Indaiá Guaianases", link:"https://www.facebook.com/indaiaguaianases/?locale=pt_BR"},
-    {id:"site",  nome:"Site",      texto:"oticaindaiaguaianases.com.br", link:"https://oticaindaiaguaianases.com.br/indaia/?utm_source=app&utm_medium=app_indaia&utm_campaign=redes"}
+    {id:"insta", nome:"Instagram", texto:"@indaiaguaianases", link:"https://www.instagram.com/indaiaguaianases/"}
   ],
 
   loja:{ endereco:"R. Salvador Gianetti, 1128", bairro:"Guaianases, São Paulo - SP, 08410-000",
@@ -559,7 +594,7 @@ var CONFIG={
     ] },
   mapa:"https://www.google.com/maps/search/?api=1&query=%C3%93tica%20Indai%C3%A1%2C%20R.%20Salvador%20Gianetti%2C%201128%20-%20Guaianases%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2008410-000",   // toque no endereço: abre a loja no Google Maps
   rota:"https://www.google.com/maps/dir/?api=1&destination=%C3%93tica%20Indai%C3%A1%2C%20R.%20Salvador%20Gianetti%2C%201128%20-%20Guaianases%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2008410-000",  // "Como chegar": abre o Maps já traçando a rota
-  banner:["labelle_gatinho","justcavalli_vinho","clicquot_azul","rose","gap_preto","supreme_prata","anima","akira_preto"],
+  banner:["supreme_redtart","akira_preto","guess_rosa","reebok_azul","yalea_hex","jj_tart","supreme_rubi","akira_redpreto","justcavalli_metal","caili_pretoverm"],
 
   /* AVALIAÇÃO NO GOOGLE (pop-up depois de alguns minutos de uso)
      link: [PREENCHER] link "Pedir avaliações" do Perfil da Empresa no Google (ex: https://g.page/r/XXXX/review).
@@ -1316,7 +1351,8 @@ function bindWa(id,ferr0,build,valid){var a=$(id);if(!a)return;var ferr=ferr0;
 function sv(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>'}
 var IC={
  home:sv('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
- oculos:sv('<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15q2-1.5 4 0M2 15 4 7h2M22 15l-2-8h-2"/>'),
+ orcam:sv('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.6"/>'),
+ provar:sv('<path d="M2.5 7V3.5H6M18 3.5h3.5V7M21.5 17v3.5H18M6 20.5H2.5V17"/><circle cx="7.6" cy="12.4" r="3.4"/><circle cx="16.4" cy="12.4" r="3.4"/><path d="M11 12q1-.8 2 0"/>'), rosto:sv('<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9.5v1.2M15 9.5v1.2"/><path d="M8.8 14.6q3.2 2.6 6.4 0"/>'), oculos:sv('<circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15q2-1.5 4 0M2 15 4 7h2M22 15l-2-8h-2"/>'),
  calc:sv('<rect x="5" y="2" width="14" height="20" rx="3"/><rect x="8" y="5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01" stroke-width="3"/>'),
  recibo:sv('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/>'),
  lista:sv('<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-2-3z"/><path d="m9 10 2 2 4-4"/>'),
@@ -1372,10 +1408,9 @@ function saudacao(){var h=new Date().getHours();return h>=5&&h<12?"Bom dia!":h>=
 var PEND=null;
 function hub(){
  var q="";CONFIG.pedidos.forEach(function(p){q+='<a class="qk" href="#pedidos" data-p="'+p.id+'">'+ico(p.ic)+esc(p.curto)+'</a>'});
-  V.hub.innerHTML='<header class="hd'+(window.FACHADA&&CONFIG.fachada?' foto':'')+(CONFIG.estampa?' claro':'')+'">'+(window.ESTAMPA&&CONFIG.estampa?'<div class="hd-pat" style="background-image:url('+ESTAMPA+')"></div>':'')+(window.FACHADA&&CONFIG.fachada?'<div class="hd-img" style="background-image:url('+FACHADA+')"></div>':'')+'<div class="hd-top"><img src="'+LOGO+'" alt="'+OTICA+'"><div><b>'+OTICA+'</b><span>Guaianases</span></div><button class="lamp" id="lamp" aria-label="Dica do dia">💡<b></b></button></div><h1>'+saudacao()+'<small class="sub">Como podemos te ajudar hoje?</small></h1>'
+  V.hub.innerHTML='<header class="hd'+(window.FACHADA&&CONFIG.fachada?' foto':'')+(CONFIG.estampa?' claro':'')+'">'+(window.ESTAMPA&&CONFIG.estampa?'<div class="hd-pat" style="background-image:url('+ESTAMPA+')"></div>':'')+(window.FACHADA&&CONFIG.fachada?'<div class="hd-img" style="background-image:url('+FACHADA+')"></div>':'')+'<div class="hd-top"><img src="'+LOGO+'" alt="'+OTICA+'"><div><b>'+OTICA+'</b><span>Guaianases</span></div><button class="lamp'+(window.LZB?'':(window.LZB=1,' pisca'))+'" id="lamp" aria-label="Dica do dia">💡<b></b></button></div><h1>'+saudacao()+'<small class="sub fd"><span class="fdia"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7a00" d="M12 1.5l2.3 6.6 6.7 2.4-6.7 2.4L12 19.5l-2.3-6.6L3 10.5l6.7-2.4z"/><path fill="#ffb300" d="M19.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>inspire-se</span>'+fraseHTML(fraseDia())+'</small></h1>'
  +'</header>'
- +'<a class="promo" href="#quiz"><div class="pt"><small>Quiz · 1 minuto</small><b>Qual armação tem a sua cara?</b><span class="pill">Descobrir ›</span></div><div class="stack" id="stk"></div></a>'
- +'<h3 class="sec">Ferramentas</h3><div class="acts"><a class="act" href="#orcamento">'+ico("calc","c2")+'Orçamento</a><a class="act" href="#provador">'+ico("espelho","c5")+'Provador virtual</a><a class="act" href="#visita">'+ico("loja","c4")+'Vou passar na loja</a></div>'
+  +'<h3 class="sec">Ferramentas</h3><div class="acts acts4'+(window.QZB?'':(window.QZB=1,' brilha'))+'"><a class="act t3 qz" href="#quiz"><div class="stack" id="stk"></div><span><em class="qtag">Quiz</em><br>Descubra sua armação</span></a><a class="act t5" href="#provador">'+ico("rosto","c5")+'Provador virtual</a><a class="act t2" href="#orcamento">'+ico("orcam","c2")+'Orçamento</a><a class="act t4" href="#visita">'+ico("loja","c4")+'Vou passar na loja</a></div>'
  +'<h3 class="sec">Resolva rapidinho</h3><div class="quick">'+q+'</div>'+redesHub()+'<button class="priv-lk" id="privlk">Privacidade</button>';
  each(".qk",V.hub,function(a){a.onclick=function(){PEND=a.dataset.p}});banner();lampada();instBtn();bindRedes(V.hub);var pl=$("privlk");if(pl)pl.onclick=privAbrir}
 /* ---------- AVISO DE PRIVACIDADE (LGPD) ---------- */
@@ -1403,7 +1438,7 @@ function lampada(){var l=$("lamp");if(!l)return;if(!window.DICAS||!DICAS.length)
  var vista=lsGet("dica_vista")==hoje();if(vista)l.classList.add("lida");
  l.onclick=function(){dicaAbrir(dicaIdx())};
  if(!vista&&!window.BAL_MOSTROU){window.BAL_MOSTROU=1;clearTimeout(BALT);BALT=setTimeout(function(){var l=$("lamp");if(!l||l.classList.contains("lida"))return;var b=document.createElement("div");b.className="bal";b.textContent="Tenho uma dica pra você!";b.onclick=function(){dicaAbrir(dicaIdx())};l.parentNode.appendChild(b);
-  BALT=setTimeout(function(){b.classList.add("sai");setTimeout(function(){b.remove()},400)},5000)},3000)}}
+  BALT=setTimeout(function(){b.classList.add("sai");setTimeout(function(){b.remove()},400)},5000)},6500)}}
 /* botão voltar do Android fecha a janelinha aberta */
 var SHC=null;window.addEventListener("popstate",function(){if(SHC){var f=SHC;SHC=null;f(true)}});
 function dicaAbrir(i){lsSet("dica_vista",hoje());var l=$("lamp");if(l)l.classList.add("lida");each(".bal",document,function(b){b.remove()});
@@ -1426,8 +1461,9 @@ function dicaAbrir(i){lsSet("dica_vista",hoje());var l=$("lamp");if(l)l.classLis
  box.addEventListener("touchend",function(){if(y0===null)return;y0=null;if(dy>70)close();else{box.style.transition="transform .2s";box.style.transform=""}})}
 var BT;
 function banner(){var st=$("stk");if(!st)return;if(!window.IMGS_READY){setTimeout(banner,150);return}
- var ks=(CONFIG.banner||[]).filter(function(k){return (window.RECORTES&&RECORTES[k])||IMGS[k]});if(!ks.length){st.innerHTML=PROMO;return}
- st.innerHTML=ks.map(function(k,i){var c=window.RECORTES&&RECORTES[k];return '<span class="card'+(c?" cut":"")+(i==0?" on":"")+'"><img src="'+(c||IMGS[k])+'" alt=""></span>'}).join("");
+ function bimg(k){return (window.PROVS&&PROVS[k])||(window.RECORTES&&RECORTES[k])}
+ var ks=(CONFIG.banner||[]).filter(function(k){return bimg(k)||IMGS[k]});if(!ks.length){st.innerHTML=PROMO;return}
+ st.innerHTML=ks.map(function(k,i){var c=bimg(k);return '<span class="card'+(c?" cut":"")+(i==0?" on":"")+'"><img src="'+(c||IMGS[k])+'" alt=""></span>'}).join("");
  clearInterval(BT);if(ks.length>1){var i=0;BT=setInterval(function(){var c=st.querySelectorAll(".card");if(!c.length||!document.body.contains(st)){clearInterval(BT);return}c[i].classList.remove("on");i=(i+1)%c.length;c[i].classList.add("on")},2800)}}
 
 function falar(){
@@ -1513,6 +1549,10 @@ IC.insta=sv('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12
 IC.face=sv('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M15 8h-1.5A2 2 0 0 0 11.5 10v10M9.5 13h5"/>');
 IC.site=sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>');
 var REDECOR={insta:"c1",face:"c5",site:"c4"};
+/* FRASE DO DIA: aparece embaixo do "Bom dia/Boa tarde", uma por dia, em rodízio. Pode trocar, tirar ou incluir frases à vontade. */
+var FRASES=["Seu olhar merece o melhor foco.", "Os detalhes fazem o seu dia brilhar.", "Dia bom é dia visto com carinho.", "A vista mais bonita é a de quem sabe olhar.", "Quem se olha com amor se veste de confiança.", "Óculos certo, sorriso certo.", "Ver bem deixa tudo mais fácil.", "Clareza no olhar, leveza no coração.", "Seu estilo fala antes de você.", "Seu olhar merece carinho todo dia.", "Um café, um óculos limpinho e bora!", "Hoje é dia de enxergar as coisas boas.", "Enxergar o próprio valor também é ver bem.", "O mundo é lindo em alta definição.", "Hoje pede leveza no olhar.", "Ver o lado bom já é meio caminho pra viver bem.", "Olhar com carinho muda tudo.", "Quem vê com calma vive com mais gosto.", "Seu rosto, suas regras, seu estilo.", "Armação boa é aquela que te faz sorrir no espelho.", "Viva o hoje com os olhos bem abertos.", "Cuidar dos olhos também é autocuidado.", "Ver, sentir e viver. Nessa ordem.", "Seu dia fica melhor com o foco certo.", "Enxergue longe e sonhe mais longe ainda.", "A vida fica mais viva quando a gente vê direito.", "Hoje o dia está pra ver com calma.", "Leveza no rosto, leveza no dia.", "Óculos também é acessório.", "Cores, formas e estilo. Tudo começa no olhar.", "Um bom dia começa com um bom olhar.", "Um novo ângulo muda tudo.", "Tem muita coisa bonita pra ver e viver hoje.", "Enxergar o caminho deixa o passo mais leve.", "Que seu olhar encontre motivos pra sorrir.", "Olhe de novo. Tem coisa boa que passou batido.", "Olhe pra frente com leveza.", "O mundo fica mais leve com o foco certo.", "Enxergue o dia com olhos de primeira vez.", "Seu conforto vem em primeiro lugar.", "Cada rosto tem a sua armação ideal.", "Ver bonito é escolha de todo dia.", "Hoje é dia de se sentir bem com você.", "Hoje, enxergue o que te faz bem.", "Um olhar novo pra um dia novo.", "A gente adora cuidar do seu olhar.", "Enxergue as pequenas alegrias do caminho.", "Que seu dia seja leve e bem focado.", "Tem gente que enxerga beleza em tudo. Seja essa gente.", "Beleza também está em como a gente vê.", "Ver de perto, viver de verdade.", "Nem tudo se vê com os olhos, mas eles ajudam muito.", "Quem enxerga com o coração vê mais longe.", "Seu estilo começa pelo olhar.", "A gente enxerga você e o seu estilo.", "A vida é linda de viVER.", "A gente torce pelo seu dia!", "Seu olhar tem um brilho só seu.", "Olhos que brilham não passam despercebidos.", "Confiança também se usa no rosto.", "Viver é colecionar coisas lindas de ver.", "Viver é um verbo que começa no olhar.", "Estilo e conforto podem andar juntos.", "Cuidar de você também é cuidar da vista.", "Hoje, olhe pra você com mais carinho.", "Hoje é um ótimo dia pra se cuidar.", "Pequenos detalhes, grandes olhares.", "Bonito é enxergar bem.", "Seu olhar conta a sua história.", "Hoje tem espaço pra um novo estilo.", "Um dia nítido começa com um olhar tranquilo.", "Seu melhor ângulo é o seu jeito.", "Que hoje sobre beleza pra ver.", "Estilo é se reconhecer no espelho.", "Que a semana seja nítida pra você.", "Pequenos cuidados, grandes resultados.", "Cada olhar é uma nova chance de se encantar.", "Olhos curiosos fazem dias interessantes.", "Viver é melhor quando a gente vê com carinho.", "Mude o olhar e o dia muda junto.", "Hoje vale olhar o céu por um minutinho.", "Enxergar bem é um presente diário.", "Tem dia que pede um óculos de sol.", "Bora viver tudo o que os olhos alcançam.", "Enxergar o simples também é enxergar o bonito.", "Um olhar atento faz toda a diferença.", "Olhos descansados, dia mais gostoso.", "A armação certa valoriza você.", "Seu jeito de enxergar o mundo é único.", "Seu sorriso combina com um óculos novo.", "Nitidez também é saber o que você quer.", "Hoje é dia de ver mais e viver mais ainda.", "Lente limpa, mundo mais bonito.", "Foco no que importa, leveza no resto.", "Estilo também se vê nos detalhes.", "Enxergar bem é viver melhor.", "Olhar atento, coração tranquilo.", "Pra viver o momento, é só olhar pra ele.", "Vem ver o mundo com a gente.", "Viver bem começa por ver bem."];
+function fraseHTML(f){var w=f.split(' ');if(w.length<4)return '<span class="fx">'+esc(f)+'</span>';return esc(w.slice(0,-3).join(' '))+' <span class="fx">'+esc(w.slice(-3).join(' '))+'</span>'}
+function fraseDia(){var d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return FRASES[n%FRASES.length]}
 function redesLoja(){var r=CONFIG.redes||[];if(!r.length)return "";
  return '<h3 class="sec" style="margin:22px 4px 10px">Siga a gente</h3>'+r.map(function(x){return '<a class="info rede" href="'+esc(x.link)+'" target="_blank" rel="noopener" data-r="'+x.id+'"><span class="ico '+(REDECOR[x.id]||"c2")+'">'+(IC[x.id]||IC.site)+'</span><div style="flex:1"><small>'+esc(x.nome)+'</small><b>'+esc(x.texto)+'</b></div><span class="go" style="align-self:center;color:var(--mut);font-size:22px">›</span></a>'}).join("")}
 function redesHub(){var r=CONFIG.redes||[];if(!r.length)return "";
@@ -1677,7 +1717,7 @@ function paraLive(){if(LIVE){try{LIVE.getTracks().forEach(function(t){t.stop()})
 function provador(){iaCarrega();if(!PV.foto)provFoto();else provStage(false)}
 function provFoto(){paraLive();
  V.tool.innerHTML=top("Provador virtual")+'<div class="pad"><h2 class="q" style="margin-bottom:8px">Prova as armações no seu rosto</h2><p class="mini" style="text-align:left;margin:0 4px 18px">A armação se encaixa sozinha no seu rosto.</p>'
- +(window.ESPELHO?'<div class="pv-espelho"><img src="'+ESPELHO+'" alt=""><div class="pv-refl" id="pvrf">'+CONFIG.provador.filter(function(o){return PROV[o.k]}).map(function(o,i){return '<img class="'+(i==0?"on":"")+'" src="'+PROV[o.k]+'" alt="">'}).join("")+'</div></div>':'<div class="pv-ill">'+ico("espelho","c5")+'</div>')
+ +(window.ESPELHO?'<div class="pv-espelho"><img src="'+ESPELHO+'" alt=""><div class="pv-refl" id="pvrf">'+(CONFIG.banner||[]).filter(function(k){return PROVS[k]||PROV[k]}).map(function(k,i){return '<img class="'+(i==0?"on":"")+'" src="'+(PROVS[k]||PROV[k])+'" alt="">'}).join("")+'</div></div>':'<div class="pv-ill">'+ico("espelho","c5")+'</div>')
  +'<button class="btn pri" id="pvlive">'+ICV+'Espelho ao vivo</button>'
  +'<div class="btn alt pv-up">'+IC.camera+'Tirar selfie<input type="file" id="pvc" accept="image/*" capture="user" aria-label="Tirar selfie"></div>'
  +'<div class="btn alt pv-up">'+IC.galeria+'Escolher da galeria<input type="file" id="pvg" accept="image/*" aria-label="Escolher da galeria"></div>'

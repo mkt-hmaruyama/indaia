@@ -548,7 +548,57 @@ header.hd,header.hd.claro{padding-bottom:22px}
 @keyframes lampisca{0%,100%{transform:scale(1);box-shadow:0 4px 14px rgba(131,1,1,.15)}45%{transform:scale(1.14) rotate(-8deg);box-shadow:0 0 0 7px rgba(255,179,64,.35),0 4px 14px rgba(131,1,1,.15)}70%{transform:scale(1.08) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.hd-top .lamp.pisca{animation:none}}
 </style>
-<style id="splashcss">#splash{position:fixed;inset:0;z-index:9999;background:#830101;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 22px system-ui,sans-serif}#splash i{width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#fcd321;border-radius:50%;animation:spl .8s linear infinite}@keyframes spl{to{transform:rotate(360deg)}}</style></head>
+<style id="splashcss">#splash{position:fixed;inset:0;z-index:9999;background:#830101;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 22px system-ui,sans-serif}#splash i{width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#fcd321;border-radius:50%;animation:spl .8s linear infinite}@keyframes spl{to{transform:rotate(360deg)}}
+/* ===== quiz suave (dez/2026) ===== */
+.steps3{display:flex;gap:8px;margin:0 0 24px}
+.steps3 div{flex:1;background:var(--card);border:1.5px solid #eadbd0;border-radius:14px;padding:12px 6px;text-align:center;font-size:13px;font-weight:700;line-height:1.3;color:var(--tx)}
+.steps3 b{display:block;font-size:19px;color:#830101;margin-bottom:4px}
+.hero ul.tops{list-style:none;margin:12px 0 0;padding:0}
+.hero ul.tops li{position:relative;padding-left:28px;margin-top:8px;font-size:14.5px;line-height:1.35}
+.hero ul.tops li::before{content:'\2713';position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:rgba(252,211,33,.22);color:#fcd321;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* ===== Resolva Rapidinho: creme e vinho (dez/2026) ===== */
+#tool .grp{background:transparent;padding:0;border-radius:0}
+#tool .grp .grp-t{font-size:14px;margin:0 4px 10px}
+#tool .f{background:#fdf0e3;box-shadow:none;border-radius:18px}
+#tool .f.done{background:#f2f8f2;border-color:#bfe0c8;--cupbg:#f2f8f2}
+#tool .fi,#tool .fi.c1,#tool .fi.c2,#tool .fi.c3,#tool .fi.c4,#tool .fi.c5{background:#fff8f2;color:#830101;width:36px;height:36px;border-radius:11px}
+#tool .fi svg{width:19px;height:19px;stroke-width:1.9}
+#tool .f .inp2{background:#fff8f2;border:1.5px solid #f0dccb}
+#tool .f .inp2:focus{border-color:#830101}
+#tool .ou::before,#tool .ou::after{content:"";flex:1;height:1px;border-top:0;background:#e2c6b2}
+#tool .ou{border:0}
+#tool .ou span{background:#830101;color:#fff;font-size:12px;letter-spacing:.08em;padding:5px 14px}
+#tool .chips2 button,#tool .chips2.g1 button,#tool .chips2.g2 button,#tool .chips2.g3 button{background:#fff8f2;border:1.5px solid #f0dccb;color:#3a1a14;font-weight:700;font-size:14.5px;padding:10px 15px 10px 12px;box-shadow:none}
+#tool .chips2 button svg{color:#830101;width:18px;height:18px;stroke-width:1.9}
+#tool .chips2 button.on,#tool .chips2.g1 button.on,#tool .chips2.g2 button.on,#tool .chips2.g3 button.on{background:#830101;border-color:#830101;color:#fff;box-shadow:0 4px 12px rgba(131,1,1,.22)}
+#tool .chips2 button.on svg{color:#fff}
+#tool .chips2 button.on .vant{background:#fff;color:#830101}
+#tool .kfl{background:#fbeee2;color:#7b2d34}
+#tool .kfi{color:#830101}
+/* cupom da vantagem */
+#tool .bonus.cup{display:block;position:relative;background:#fff;border:1.5px dashed #c9a27a;border-radius:16px;padding:14px 16px 12px;margin-top:14px}
+#tool .bonus.cup[hidden]{display:none}
+#tool .bonus.cup::before,#tool .bonus.cup::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:inherit;background:var(--cupbg,#fdf0e3);transform:translateY(-50%)}
+#tool .bonus.cup::before{left:-9px;border-right:1.5px dashed #c9a27a}
+#tool .bonus.cup::after{right:-9px;border-left:1.5px dashed #c9a27a}
+#tool .bonus.cup .ck2{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b07b3e}
+#tool .bonus.cup b{display:block;font-size:16px;font-weight:800;color:#830101;margin:2px 0 12px}
+#tool .bonus.cup .its{display:flex;gap:8px}
+#tool .bonus.cup .it{flex:1;text-align:center;font-size:12px;font-weight:700;line-height:1.25;color:#3a1a14}
+#tool .bonus.cup .it i{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+#tool .bonus.cup .it i svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tool .bonus.cup .bc0{background:#e3f3e6;color:#2f7d4a}
+#tool .bonus.cup .bc1{background:#ece6f5;color:#5e4a86}
+#tool .bonus.cup .bc2{background:#f1e4d8;color:#7a4e2d}
+
+/* tons sutis por pergunta */
+#tool .f.tn0{background:#f2f8f1;--cupbg:#f2f8f1}#tool .f.tn0 .fi{background:#dcefdf!important;color:#2f7d4a!important}
+#tool .f.tn1{background:#fdf3e7;--cupbg:#fdf3e7}#tool .f.tn1 .fi{background:#f8e2c6!important;color:#a35a12!important}
+#tool .f.tn2{background:#f6f3fa;--cupbg:#f6f3fa}#tool .f.tn2 .fi{background:#e7dff3!important;color:#5e4a86!important}
+#tool .f.tn3{background:#fbf1f0;--cupbg:#fbf1f0}#tool .f.tn3 .fi{background:#f3dcdc!important;color:#7b2d34!important}
+#tool .f[class*=" tn"] .inp2{background:#fffdfb}
+#tool .f[class*=" tn"] .chips2 button:not(.on){background:#fffdfb}
+</style></head>
 <body><div id="splash">Ótica Indaiá<i></i></div>
 <div class="scr" id="hub"></div>
 <div class="wrap" id="app" hidden></div>
@@ -892,9 +942,9 @@ var CONFIG={
   pedidos:[
     {id:"segunda_via", curto:"2ª via do carnê", ic:"recibo", titulo:"Segunda via do carnê", desc:"Perdeu ou acabou o carnê? A gente manda outro.", campos:["titular","cpft"],
      msg:"Oi, Indaiá Guaianases! Preciso da segunda via do meu carnê."},
-    {id:"pagar", curto:"Pagar parcela", ic:"pagar", titulo:"Pagar uma parcela", desc:"Pix, transferência ou na loja, do jeito que ficar melhor pra você.", campos:["titular","cpft","forma"],
+    {id:"pagar", curto:"Pagar parcela", ic:"pagar", titulo:"Pagar uma parcela", desc:"Pix, transferência ou na loja, do jeito que ficar melhor pra você.", campos:["tnome","tcpf","forma"],
      msg:"Oi, Indaiá Guaianases! Quero pagar uma parcela do meu carnê."},
-    {id:"renegociar", curto:"Renegociar", ic:"reneg", titulo:"Renegociar meu carnê", desc:"Tá difícil pagar agora? Conversa com a gente e vamos ver juntos o que dá pra fazer.", campos:["titular","cpft","conta"],
+    {id:"renegociar", curto:"Renegociar", ic:"reneg", titulo:"Renegociar meu carnê", desc:"Tá difícil pagar agora? Conversa com a gente e vamos ver juntos o que dá pra fazer.", campos:["tnome","tcpf","conta"],
      msg:"Oi, Indaiá Guaianases! Queria conversar sobre renegociar o meu carnê."},
     {id:"pedido", curto:"Meu pedido", ic:"caixa", titulo:"Meu óculos já ficou pronto?", desc:"Acompanhe o seu pedido sem sair de casa.", campos:["nome","os","cpf"],
      msg:"Oi, Indaiá Guaianases! Queria saber como está o meu pedido."},
@@ -1074,7 +1124,7 @@ var F=[
 {n:"HB Polytech Grafite",c:"grafite",img:"im_hb2",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
 {n:"Reebok Verde Mesclado",c:"verde mesclado",img:"im_rbk3",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["dia","trabalho"],k:"coloridas",p:2,x:1},
 {n:"Reebok Meio Aro Preto",c:"preto e vermelho",img:"im_rbk4",g:"masculino",f:["oval","redondo","coracao"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
-{n:"HB Ductenium Prata",c:"prata",img:"im_hb3",g:"masculino",f:["oval","redondo","quadrado"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
+
 {n:"HB Ductenium Meio Aro Azul",c:"azul escuro",img:"im_hb4",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","tela"],k:"coloridas",p:2},
 {n:"Reebok Metal Grafite",c:"grafite e prata",img:"im_rbk5",g:"masculino",f:["oval","redondo","quadrado"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
 {n:"unltd Metal Grafite",c:"grafite",img:"im_unltd",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","classico"],u:["trabalho","dia"],k:"neutras",p:2},
@@ -1115,7 +1165,7 @@ return '<span class="gi ic"><svg viewBox="0 0 64 64">'+m+'</svg></span>'}
 function ci(k){var d={neutras:[["#1b1d24"],["#8a5a2b"],["#c9a227"]],coloridas:[["#b3262e"],["#2b4a8a"],["#ff9304"]],transparentes:[["#d6ecf8","#5b8fb0"],["#eaf6fc","#5b8fb0"],["#cfe6f3","#5b8fb0"]]}[k],h='';d.forEach(function(c,i){h+='<circle cx="'+(16+i*32)+'" cy="16" r="12" fill="'+c[0]+'" stroke="'+(c[1]||"#fff3e6")+'" stroke-width="2.5"/>'});return '<span class="gi sw"><svg viewBox="0 0 96 32">'+h+'</svg></span>'}
 function pi(k){var n=+k,h='';for(var i=1;i<=3;i++)h+='<b'+(i>n?' class="off"':'')+'>$</b>';return '<span class="gi pr">'+h+'</span>'}
 var Q=[
-{k:"g",q:"Que tipo de armação você procura?",hint:"Assim a gente mostra só o que faz sentido pra você. Pode escolher \"Tanto faz\".",o:[["feminina","Feminina","Mostramos modelos femininos e unissex"],["masculina","Masculina","Mostramos modelos masculinos e unissex"],["tanto","Tanto faz","Mostramos só modelos que ficam bem em todo mundo"]]},
+{k:"g",q:"Pra quem é a armação?",hint:"Assim a gente mostra só o que faz sentido pra você. Pode escolher \"Tanto faz\".",o:[["feminina","Feminina","Mostramos modelos femininos e unissex"],["masculina","Masculina","Mostramos modelos masculinos e unissex"],["tanto","Tanto faz","Mostramos só modelos que ficam bem em todo mundo"]]},
 {k:"f",q:"Qual é o formato do seu rosto?",face:1,hint:"Olha uma selfie sua de frente, com o cabelo preso. Sem pressão: escolhe o que mais parece com você 💛",o:[["redondo","Redondo","Largura e altura parecidas, bochechas e queixo arredondadinhos"],["oval","Oval","Mais comprido que largo, com traços suaves"],["quadrado","Quadrado","Testa, bochechas e maxilar na mesma largura, com maxilar marcado"],["coracao","Coração","Testa mais larga e queixo fininho, quase em ponta"]]},
 {k:"s",q:"Qual estilo é a sua cara?",hint:"Pensa no seu jeito de se vestir no dia a dia.",o:[["classico","Clássico","Elegante, daquelas que nunca saem de moda"],["moderno","Moderno","Prático, atual e do meu jeito"],["ousado","Ousado","Quero chamar atenção!"],["discreto","Discreto","Gosto de algo mais levinho"]]},
 {k:"u",q:"Onde você mais vai usar?",hint:"Pensa onde ele vai ficar mais tempo no seu rosto.",o:[["dia","No dia a dia","Rua, passeio, correria da rotina"],["trabalho","No trabalho","Reunião, escritório, atendimento"],["tela","Em frente às telas","Computador, celular, estudos"],["esporte","Em movimento","Academia, corrida, ar livre"]]},
@@ -1129,12 +1179,12 @@ function track(n,p){try{p=p||{};window.dataLayer=window.dataLayer||[];var o={eve
 var app=document.getElementById("app"),step=-1,A={};
 function head(){return '<div class="brand"><img src="'+LOGO+'" alt="'+OTICA+'"><b>'+OTICA+' <span>Guaianases</span></b></div>'}
 function start(){step=-1;A={};
- app.innerHTML=head()+'<h1>Descubra a armação que combina com o seu rosto</h1><p class="lead">Responde 6 perguntinhas rápidas e a gente mostra 3 armações da loja escolhidas pra você.</p><div class="steps"><div class="st"><i>1</i><div><b>Você responde</b><span>Rosto, estilo, uso, cores e quanto quer investir.</span></div></div><div class="st"><i>2</i><div><b>A gente seleciona</b><span>3 modelos escolhidos pra combinar com o seu perfil.</span></div></div><div class="st"><i>3</i><div><b>Você pede o orçamento</b><span>Um toque e a conversa abre no WhatsApp, já com o seu perfil.</span></div></div></div><button class="cta" id="go">Descobrir minha armação</button><p class="note">Leva cerca de 1 minuto. Não pedimos nome, e-mail nem telefone.</p>';
+ app.innerHTML=head()+'<h1>Qual armação tem a sua cara?</h1><p class="lead">6 perguntas rápidas e a gente escolhe 3 armações da loja pra você.</p><div class="steps3"><div><b>1</b>Você responde</div><div><b>2</b>A gente escolhe</div><div><b>3</b>Você prova</div></div><button class="cta" id="go">Começar</button><p class="note" style="text-align:center">1 minutinho · sem cadastro</p>';
  document.getElementById("go").onclick=function(){track("quiz_start");step=0;ask()}}
 function ask(){
  var q=Q[step],two=q.face||q.o.length==4?" two":"";
- var h=head()+'<div class="bar"><i style="width:'+(step/Q.length*100)+'%"></i></div><button class="back" id="bk">Voltar</button><h2>'+q.q+'</h2>'+(q.hint?'<p class="hint">'+q.hint+'</p>':'')+'<div class="opts'+(q.face||q.k=="s"||q.k=="u"?" two":q.k=="g"?"":" lst")+'">';
- q.o.forEach(function(o){h+='<button class="opt" data-v="'+o[0]+'">'+(q.k=="g"?"":q.face?fi(o[0]):q.k=="s"?si(o[0]):q.k=="u"?ui(o[0]):q.k=="k"?ci(o[0]):pi(o[0]))+'<strong>'+o[1]+'</strong><span>'+o[2]+'</span></button>'});
+ var h=head()+'<div class="bar"><i style="width:'+(step/Q.length*100)+'%"></i></div><button class="back" id="bk">Voltar</button><h2>'+q.q+'</h2>'+'<div class="opts'+(q.face||q.k=="s"||q.k=="u"?" two":q.k=="g"?"":" lst")+'">';
+ q.o.forEach(function(o){h+='<button class="opt" data-v="'+o[0]+'">'+(q.k=="g"?"":q.face?fi(o[0]):q.k=="s"?si(o[0]):q.k=="u"?ui(o[0]):q.k=="k"?ci(o[0]):pi(o[0]))+'<strong>'+o[1]+'</strong>'+(q.k=="g"?'':'<span>'+o[2]+'</span>')+'</button>'});
  app.innerHTML=h+'</div>';
  document.getElementById("bk").onclick=function(){step==0?start():(step--,ask())};
  Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){var v=b.getAttribute("data-v");track("quiz_answer",{pergunta:q.k,resposta:v});A[q.k]=q.k=="p"?+v:v;step++;step<Q.length?ask():result()}});
@@ -1152,7 +1202,15 @@ var ROSTO={
  coracao:"Pro seu rosto em formato de coração, armações mais largas embaixo, como aviador e gatinho arredondado, equilibram a testa e o queixo."
 };
 
-/* quadro vinho do topo, conforme o estilo */
+/* tópicos do quadro vinho do resultado, conforme o estilo */
+var TOPICOS={
+ classico:["Passa confiança e sofisticação","Nunca sai de moda"],
+ moderno:["Passa atitude e segurança","Sempre um passo à frente"],
+ ousado:["Chama atenção por onde passa","Mostra criatividade e coragem"],
+ discreto:["Passa naturalidade e delicadeza","Bonito sem roubar a cena"]
+};
+var USO_TXT={dia:"pro dia a dia",trabalho:"pro trabalho",tela:"pra frente das telas",esporte:"pra quem vive em movimento"};
+/* quadro vinho do topo, conforme o estilo (versão antiga, em parágrafo) */
 var TOPO={
  classico:["Passa confiança e sofisticação sem esforço, e nunca sai de moda.",
            "É aquele jeito elegante que combina com tudo e com todo lugar.",
@@ -1217,7 +1275,7 @@ function result(){
  var pool=F.filter(function(f){return f.img&&(!window.temProvador||window.temProvador(f.img))}).filter(function(f){return A.g=="feminina"?f.g!="masculino":A.g=="masculina"?f.g!="feminino":(f.x||f.g=="unissex")});
  var same=pool.filter(function(f){return f.p==A.p}),real=same.filter(function(f){return f.img});pool=real.length>=3?real:(same.length?same:pool);
  var r=pool.map(function(f,i){return {f:f,s:score(f),i:i,c:f.k==A.k?1:0}}).sort(function(a,b){return b.c-a.c||b.s-a.s||a.i-b.i}).slice(0,3);
- var h=head()+'<div class="bar"><i style="width:100%"></i></div><div class="hero"><h2>Achamos '+r.length+(r.length==1?' armação':' armações')+' com a sua cara!</h2><p>Seu estilo é <b>'+ARQ[A.s][0]+'</b>. '+sorteia(TOPO[A.s])+' '+(r.length==1?'Escolhemos uma armação que diz':'Escolhemos armações que dizem')+' isso por você.</p></div>';
+ var h=head()+'<div class="bar"><i style="width:100%"></i></div><div class="hero"><h2>Achamos '+r.length+(r.length==1?' armação':' armações')+' com a sua cara!</h2><p>Seu estilo é <b>'+ARQ[A.s][0]+'</b>.</p><ul class="tops">'+TOPICOS[A.s].concat([(r.length==1?'Escolhida':'Escolhidas')+' pro seu rosto '+LB.f[A.f]+' e '+USO_TXT[A.u]]).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
  var BOLD=function(f){return (f.s[0]=="ousado"?3:f.s.indexOf("ousado")>-1?2:0)+(f.k=="coloridas"?1:0)-(f.s[0]=="discreto"?2:f.s[0]=="classico"?1:0)};
  var ROLE=[];if(r.length>1){var ord=r.map(function(x,i){return i}).sort(function(a,b){return BOLD(r[b].f)-BOLD(r[a].f)||a-b});r.forEach(function(x,i){ROLE[i]="Coringa"});if(BOLD(r[ord[0]].f)>=2)ROLE[ord[0]]="Pra se destacar";r.forEach(function(x,i){if(BOLD(x.f)>=3)ROLE[i]="Pra se destacar"});var lo=ord[ord.length-1];if(BOLD(r[lo].f)<=0&&ROLE[lo]!="Pra se destacar")ROLE[lo]="Pra combinar"}
  var FR=frasesArmacao(r,ROLE);
@@ -1558,7 +1616,7 @@ function redesLoja(){var r=CONFIG.redes||[];if(!r.length)return "";
 function redesHub(){var r=CONFIG.redes||[];if(!r.length)return "";
  return '<div class="redes"><span>Siga a Indaiá Guaianases</span><div>'+r.map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener" aria-label="'+esc(x.nome)+'" data-r="'+x.id+'">'+(IC[x.id]||IC.site)+'</a>'}).join("")+'</div></div>'}
 function bindRedes(root){each(".redes a,a.rede",root,function(a){a.addEventListener("click",function(){track("rede_click",{rede:a.dataset.r})})})}
-var CHIPIC={"Hoje":"relogio","Amanhã":"cal","Esta semana":"cal","Semana que vem":"cal","Próximo sábado":"calfds","No fim de semana":"calfds","No sábado":"calfds","Manhã":"sol","Tarde":"tarde",
+var CHIPIC={"Hoje":"calhoje","Amanhã":"calamanha","Esta semana":"calsemana","Semana que vem":"calsemana","Próximo sábado":"calfds","No fim de semana":"calfds","No sábado":"calfds","Manhã":"sol","Tarde":"tarde",
  "Provar armações":"oculos","Trocar as lentes":"doc","Buscar meu óculos":"caixa","Fazer um ajuste":"chave",
  "Pix":"pix","Transferência ou depósito":"banco","Na loja":"loja",
  "Faz menos de 1 mês":"relogio","De 1 a 3 meses":"cal","Mais de 3 meses":"cal","Não lembro":"duvida"};
@@ -1566,10 +1624,12 @@ var CAMPOS={
  nome:{rot:"Nome completo",linha:"Nome",obr:1,falta:"o seu nome completo",auto:"name",ic:"pessoa",cor:"c1"},
  nomec:{rot:"Seu nome",linha:"Nome",obr:1,falta:"o seu nome",auto:"given-name",ic:"pessoa",cor:"c1"},
  titular:{rot:"Nome do titular do carnê",linha:"Titular do carnê",grupo:"tit",auto:"name",ic:"pessoa",cor:"c1",curto:"O nome"},
+ tnome:{rot:"Nome completo do titular",linha:"Titular do carnê",grupo:"tit2",auto:"name",ic:"pessoa",cor:"c1",curto:"O nome"},
+ tcpf:{rot:"CPF do titular",linha:"CPF do titular",grupo:"tit2",cpf:1,ic:"cpf",cor:"c5",curto:"O CPF"},
  cpft:{rot:"CPF do titular",linha:"CPF do titular",grupo:"tit",cpf:1,ic:"cpf",cor:"c5",curto:"O CPF"},
  cpf:{rot:"CPF",linha:"CPF",grupo:"busca",cpf:1,ic:"cpf",cor:"c5",curto:"O CPF"},
  os:{rot:"Número da O.S.",linha:"Nº da O.S.",grupo:"busca",ph:"345678-009",num:1,os:1,ic:"recibo",cor:"c2",curto:"A O.S."},
- forma:{rot:"Como quer pagar?",linha:"Forma de pagamento",obr:1,falta:"a forma de pagamento",ic:"pagar",cor:"c2",ops:["Na loja","Pix","Transferência ou depósito"],bonus:{op:"Na loja",tit:"Pague em dinheiro e ganhe mais",itens:["Desconto na parcela","Limpeza ultrassônica no seu óculos","Cafezinho com a gente"],txt:"Pagando em dinheiro aqui na loja, você ganha:"}},
+ forma:{rot:"Como quer pagar?",linha:"Forma de pagamento",obr:1,falta:"a forma de pagamento",ic:"pagar",cor:"c2",ops:["Na loja","Pix","Transferência ou depósito"],bonus:{op:"Na loja",tit:"Pague em dinheiro e ganhe mais",itens:["Desconto na parcela","Limpeza ultrassônica","Cafezinho com a gente"],txt:"Pagando em dinheiro aqui na loja, você ganha:"}},
  conta:{rot:"Quer contar algo? (se quiser)",linha:"Recado",area:1,ph:"",ic:"lista",cor:"c3"},
  gnome:{rot:"Nome completo",linha:"Nome",obr:1,falta:"o seu nome completo",auto:"name",ic:"pessoa",cor:"c1"},
  gcpf:{rot:"CPF",linha:"CPF",grupo:"id",cpf:1,ic:"cpf",cor:"c5",curto:"O CPF"},
@@ -1577,12 +1637,16 @@ var CAMPOS={
  gquando:{rot:"Quando você retirou o óculos?",linha:"Retirou o óculos",obr:1,falta:"quando você retirou o óculos",ic:"cal",cor:"c4",ops:["Faz menos de 1 mês","De 1 a 3 meses","Mais de 3 meses","Não lembro"]},
  gproblema:{rot:"O que aconteceu? (se quiser)",linha:"O que aconteceu",area:1,ph:"Ex: a lente está descascando",ic:"lista",cor:"c3"},
  problema:{rot:"O que aconteceu?",linha:"O que aconteceu",obr:1,falta:"contar o que aconteceu",area:1,ph:"Ex: a haste está frouxa",ic:"lista",cor:"c3"},
- dia:{rot:"Quando você pensa em vir?",linha:"Quando",obr:1,falta:"o dia",ic:"cal",cor:"c4",ops:["Hoje","Amanhã","Esta semana","No sábado"]},
- periodo:{rot:"Em qual período?",linha:"Período",obr:1,falta:"o período",ic:"sol",cor:"c3",ops:["Manhã","Tarde"]},
- motivo:{rot:"Vem pra quê?",linha:"Pra",obr:1,falta:"o motivo da visita",ic:"oculos",cor:"c1",ops:(CONFIG.visita&&CONFIG.visita.motivos)||["Provar armações"]}
+ dia:{rot:"Quando você pensa em vir?",linha:"Quando",obr:1,falta:"o dia",ic:"pino",cor:"c4",ops:["Hoje","Amanhã","Esta semana","No sábado"]},
+ periodo:{rot:"Em qual período?",linha:"Período",obr:1,falta:"o período",ic:"relogio",cor:"c3",ops:["Manhã","Tarde"]},
+ motivo:{rot:"Vem pra quê?",linha:"Pra",obr:1,falta:"o motivo da visita",ic:"balao",cor:"c1",ops:(CONFIG.visita&&CONFIG.visita.motivos)||["Provar armações"]}
 };
 /* títulos dos cartões "um ou outro" e o que dizer quando falta */
-var GRUPOS={tit:{hd:"Quem é o titular do carnê?",falta:"o nome ou o CPF do titular"},busca:{hd:"Como a gente acha o seu pedido?",falta:"a O.S. ou o CPF"},id:{hd:"Como a gente acha a sua compra?",falta:"a O.S. ou o CPF"}};
+var GRUPOS={tit2:{hd:"",falta:"o nome completo ou o CPF do titular",semOu:1},tit:{hd:"Quem é o titular do carnê?",falta:"o nome ou o CPF do titular"},busca:{hd:"Como a gente acha o seu pedido?",falta:"a O.S. ou o CPF"},id:{hd:"Como a gente acha a sua compra?",falta:"a O.S. ou o CPF"}};
+IC.calhoje=sv('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="7" y="13" width="4" height="4" rx="1" fill="currentColor"/>');
+IC.calamanha=sv('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5h6M13 13l2.5 2.5L13 18"/>');
+IC.calsemana=sv('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/>');
+IC.balao=sv('<path d="M12 3.5c4.7 0 8.5 3.3 8.5 7.4s-3.8 7.4-8.5 7.4c-.9 0-1.8-.1-2.6-.4L5.5 20l.9-3.6C4.6 15 3.5 13.1 3.5 10.9c0-4.1 3.8-7.4 8.5-7.4z"/><path d="M10 9.3a2 2 0 0 1 3.9.6c0 1.3-1.9 1.6-1.9 2.7M12 14.6v.1"/>');
 IC.cpf=sv('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13.5h3"/>');
 function pedidos(){
  if(PEND){var id=PEND;PEND=null;for(var i=0;i<CONFIG.pedidos.length;i++)if(CONFIG.pedidos[i].id==id)return pedido(CONFIG.pedidos[i],1)}
@@ -1629,20 +1693,21 @@ function regrasVisita(val){var A=(CONFIG.loja||{}).abre;if(!A)return;
  function periodos(){var per={};if(val.dia=="Hoje"){var a=aberto(dow);if(!a||h>=12-MARGEM)per["Manhã"]="Já passou";if(!a||h>=a[1]-MARGEM)per["Tarde"]="Já fechou"}aplica("periodo",per)}
  aplica("dia",dia);periodos();
  var gd=V.tool.querySelector('.chips2[data-k="dia"]');if(gd)each("button",gd,function(b){b.addEventListener("click",function(){setTimeout(periodos,0)})})}
+var BONIC=['<svg viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>','<svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>','<svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>'];
 function pedido(p,direto){if(p.loja)return pedidoLoja(p,direto);var val={},ng=0,G={};track("pedido_aberto",{pedido:p.id});
  var h=top(esc(p.curto))+'<div class="pad"><h2 class="q" style="margin-bottom:8px">'+esc(p.titulo)+'</h2><p class="mini" style="text-align:left;margin:0 4px 20px">'+esc(p.desc)+'</p>';
  var L=p.campos.filter(function(k){return CAMPOS[k]});
  L.forEach(function(k,ix){var c=CAMPOS[k],ant=L[ix-1],prox=L[ix+1];
-  if(c.grupo&&(!ant||CAMPOS[ant].grupo!=c.grupo))h+='<div class="grp" id="g_'+c.grupo+'"><p class="grp-t">'+GRUPOS[c.grupo].hd+'</p>';
-  else if(c.grupo)h+='<div class="ou"><span>OU</span></div>';
+  if(c.grupo&&(!ant||CAMPOS[ant].grupo!=c.grupo))h+='<div class="grp'+(GRUPOS[c.grupo].semOu?' sou':'')+'" id="g_'+c.grupo+'">'+(GRUPOS[c.grupo].hd?'<p class="grp-t">'+GRUPOS[c.grupo].hd+'</p>':'');
+  else if(c.grupo)h+=GRUPOS[c.grupo].semOu?'<div style="height:12px"></div>':'<div class="ou"><span>OU</span></div>';
   var ctl;
-  if(c.ops)ctl='<div class="chips2 g'+((ng++)%3+1)+'" data-k="'+k+'">'+c.ops.map(function(o){var ik=CHIPIC[o];return '<button data-v="'+o+'">'+(ik&&IC[ik]?IC[ik]:'')+o+(c.bonus&&o==c.bonus.op?'<i class="vant">Vantagem</i>':'')+'</button>'}).join("")+'</div>'+(c.bonus?'<div class="bonus" id="bn_'+k+'" hidden><span class="bi">$</span><div><b>'+c.bonus.tit+'</b><p>'+c.bonus.txt+'</p><ul>'+c.bonus.itens.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div></div>':'');
+  if(c.ops)ctl='<div class="chips2 g'+((ng++)%3+1)+'" data-k="'+k+'">'+c.ops.map(function(o){var ik=CHIPIC[o];return '<button data-v="'+o+'">'+(ik&&IC[ik]?IC[ik]:'')+o+(c.bonus&&o==c.bonus.op?'<i class="vant">Vantagem</i>':'')+'</button>'}).join("")+'</div>'+(c.bonus?'<div class="bonus cup" id="bn_'+k+'" hidden><span class="ck2">Só pagando na loja</span><b>'+c.bonus.tit+'</b><div class="its">'+c.bonus.itens.map(function(t,n){return '<div class="it"><i class="bc'+n+'">'+BONIC[n%3]+'</i>'+t+'</div>'}).join('')+'</div></div>':'');
   else if(c.area)ctl='<textarea class="inp2" data-k="'+k+'" aria-label="'+esc(c.rot)+'" placeholder="'+(c.ph||"")+'"></textarea>';
   else ctl='<input class="inp2" data-k="'+k+'" aria-label="'+esc(c.rot)+'"'+(c.cpf?' inputmode="numeric" placeholder="000.000.000-00"':(c.num?' inputmode="numeric"':'')+' placeholder="'+(c.ph||"")+'"')+(c.auto?' autocomplete="'+c.auto+'"':'')+'>';
-  var ok=c.grupo?(function(){var o=L.filter(function(x){return x!=k&&CAMPOS[x].grupo==c.grupo})[0];return o?"Prontinho! "+CAMPOS[o].curto+" não precisa.":"Prontinho"})():"Prontinho";
+  var ok=c.grupo&&!GRUPOS[c.grupo].semOu?(function(){var o=L.filter(function(x){return x!=k&&CAMPOS[x].grupo==c.grupo})[0];return o?"Prontinho! "+CAMPOS[o].curto+" não precisa.":"Prontinho"})():"Prontinho";
   var icon='<span class="fi '+(c.cor||"c1")+'">'+(IC[c.ic]||IC.pessoa)+'</span>';
-  if(c.ops)h+='<div class="f fcol" id="f_'+k+'"><div class="fh">'+icon+'<p class="lb">'+c.rot+'</p></div>'+ctl+'</div>';
-  else h+='<div class="f" id="f_'+k+'">'+icon+'<div class="bx"><p class="lb">'+c.rot+'</p>'+ctl+'<p class="ck">'+IC.okc+ok+'</p></div></div>';
+  if(c.ops)h+='<div class="f fcol'+(p.id=="visita"?' tn'+(ix%4):'')+'" id="f_'+k+'"><div class="fh">'+icon+'<p class="lb">'+c.rot+'</p></div>'+ctl+'</div>';
+  else h+='<div class="f'+(p.id=="visita"?' tn'+(ix%4):'')+'" id="f_'+k+'">'+icon+'<div class="bx"><p class="lb">'+c.rot+'</p>'+ctl+'<p class="ck">'+IC.okc+ok+'</p></div></div>';
   if(c.grupo&&(!prox||CAMPOS[prox].grupo!=c.grupo))h+='</div>'});
  V.tool.innerHTML=h+waBtn("kw","Enviar no WhatsApp")+'<div class="kfl" id="kf"><span class="kfi">'+IC.dedo+'</span><span id="kft"></span></div><p class="kyay" id="ky" hidden>Tudo certo! É só tocar no botão verde.</p><p class="mini">'+(p.nota?esc(p.nota):'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>O app não guarda seus dados.')+'</p></div>';
  $("bk").onclick=function(){direto?location.hash="inicio":pedidos()};
@@ -1661,7 +1726,7 @@ function pedido(p,direto){if(p.loja)return pedidoLoja(p,direto);var val={},ng=0,
  function atualiza(){var e=estado(),kw=$("kw");if(!kw)return;
   L.forEach(function(k){var c=CAMPOS[k],f=$("f_"+k),v=val[k];if(!f)return;
    f.classList.toggle("done",!!v&&(!c.cpf||cpfOk(v)));
-   if(c.grupo){var outro=L.some(function(x){var cx=CAMPOS[x];return x!=k&&cx.grupo==c.grupo&&val[x]&&(!cx.cpf||cpfOk(val[x]))});f.classList.toggle("dim",outro&&!v)}});
+   if(c.grupo){var outro=L.some(function(x){var cx=CAMPOS[x];return x!=k&&cx.grupo==c.grupo&&val[x]&&(!cx.cpf||cpfOk(val[x]))});f.classList.toggle("dim",outro&&!v&&!GRUPOS[c.grupo].semOu)}});
   kw.classList.toggle("off",!!e.t);$("kf").hidden=!e.t;$("kft").textContent=e.t;$("ky").hidden=!!e.t;
   each(".need",V.tool,function(x){if(x.id!=e.alvo)x.classList.remove("need")})}
  each("input.inp2,textarea.inp2",V.tool,function(i){i.oninput=function(){if(CAMPOS[i.dataset.k].cpf)i.value=fmtCpf(i.value);if(CAMPOS[i.dataset.k].os)i.value=fmtOs(i.value);val[i.dataset.k]=i.value.trim();atualiza()}});

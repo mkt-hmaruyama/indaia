@@ -49,6 +49,7 @@ h2{font-size:25px;line-height:1.15;font-weight:700;margin-bottom:16px}
 p.lead{color:var(--mut);font-size:16px;margin:0 0 20px}
 .opts{display:grid;gap:10px}
 .opts.two{grid-template-columns:1fr 1fr}
+.opts.g2c .opt:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 button{font:inherit;color:inherit;cursor:pointer}
 .opt{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
 @media (hover:hover){.opt:hover{border-color:var(--ac)}}.opt:focus-visible{border-color:var(--ac);outline:none}
@@ -598,6 +599,12 @@ header.hd,header.hd.claro{padding-bottom:22px}
 #tool .f.tn3{background:#fbf1f0;--cupbg:#fbf1f0}#tool .f.tn3 .fi{background:#f3dcdc!important;color:#7b2d34!important}
 #tool .f[class*=" tn"] .inp2{background:#fffdfb}
 #tool .f[class*=" tn"] .chips2 button:not(.on){background:#fffdfb}
+
+/* campo com o cupom aberto: não fica verde */
+#tool .f.done:has(.bonus.cup:not([hidden])){background:#fdf0e3;border-color:#e7cdb8;--cupbg:#fdf0e3}
+#tool .bonus.cup .bc0{background:#d9efdd;color:#257040}
+#tool .bonus.cup .bc1{background:#e4daf3;color:#54407c}
+#tool .bonus.cup .bc2{background:#eedccb;color:#6e4425}
 </style></head>
 <body><div id="splash">Ótica Indaiá<i></i></div>
 <div class="scr" id="hub"></div>
@@ -940,7 +947,7 @@ var CONFIG={
      Campos disponíveis: nome, titular, cpft, cpf, os, forma, conta, quando, problema
      (titular + cpft: basta um dos dois; os + cpf: basta um dos dois)            */
   pedidos:[
-    {id:"segunda_via", curto:"2ª via do carnê", ic:"recibo", titulo:"Segunda via do carnê", desc:"Perdeu ou acabou o carnê? A gente manda outro.", campos:["titular","cpft"],
+    {id:"segunda_via", curto:"2ª via do carnê", ic:"recibo", titulo:"Segunda via do carnê", desc:"Perdeu ou acabou o carnê? A gente manda outro.", campos:["tnome","tcpf"],
      msg:"Oi, Indaiá Guaianases! Preciso da segunda via do meu carnê."},
     {id:"pagar", curto:"Pagar parcela", ic:"pagar", titulo:"Pagar uma parcela", desc:"Pix, transferência ou na loja, do jeito que ficar melhor pra você.", campos:["tnome","tcpf","forma"],
      msg:"Oi, Indaiá Guaianases! Quero pagar uma parcela do meu carnê."},
@@ -948,7 +955,7 @@ var CONFIG={
      msg:"Oi, Indaiá Guaianases! Queria conversar sobre renegociar o meu carnê."},
     {id:"pedido", curto:"Meu pedido", ic:"caixa", titulo:"Meu óculos já ficou pronto?", desc:"Acompanhe o seu pedido sem sair de casa.", campos:["nome","os","cpf"],
      msg:"Oi, Indaiá Guaianases! Queria saber como está o meu pedido."},
-    {id:"garantia", curto:"Garantia", ic:"escudo", titulo:"Ainda estou na garantia?", desc:"A garantia vale 90 dias depois que você retira o óculos. Manda os dados que a gente confere pra você.", campos:["gnome","gos","gcpf","gquando","gproblema"],
+    {id:"garantia", curto:"Garantia", ic:"escudo", titulo:"Ainda estou na garantia?", desc:"Manda os dados que a gente confere a garantia da sua lente e da sua armação.", campos:["gnome","gos","gcpf","gquando","gproblema"],
      msg:"Oi, Indaiá Guaianases! Queria saber se o meu óculos ainda está na garantia."},
     {id:"ajuste", curto:"Ajuste ou conserto", ic:"chave", titulo:"Ajustar ou consertar meu óculos", desc:"Tá apertando, escorregando ou quebrou alguma coisa? Traz ele aqui na loja que a gente dá um jeitinho.", loja:true}
   ]
@@ -979,24 +986,24 @@ var F=[
 {n:"Atlas",t:"square",c:"preto",g:"unissex",f:["redondo","oval"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:3},
 {n:"Diva",t:"cat",c:"vermelho",g:"feminino",f:["redondo","oval","coracao"],s:["ousado"],u:["dia"],k:"coloridas",p:3},
 {n:"Linha",t:"brow",c:"azul",g:"unissex",f:["oval","redondo"],s:["classico","moderno"],u:["trabalho"],k:"coloridas",p:2},
-{n:"Clicquot Tartaruga Creme",c:"tartaruga",img:"peach",g:"feminino",f:["oval","quadrado","coracao"],s:["classico"],u:["dia"],k:"neutras",p:1},
+{n:"Clicquot Tartaruga Creme",c:"tartaruga",img:"peach",dt:"c",g:"feminino",f:["oval","quadrado","coracao"],s:["classico"],u:["dia"],k:"neutras",p:1},
 {n:"Clicquot Quadrado Cristal",c:"transparente",img:"cristal",g:"feminino",f:["redondo","oval"],s:["discreto"],u:["tela"],k:"transparentes",p:1,x:1},
 {n:"Clicquot Fio Preto Redondo",c:"preto",img:"fio",g:"feminino",f:["oval","quadrado","coracao"],s:["moderno"],u:["esporte"],k:"neutras",p:1,x:1},
 {n:"Clicquot Gatinho Preto Fino",c:"preto",img:"gatinho",g:"feminino",f:["redondo","oval","coracao"],s:["classico"],u:["trabalho"],k:"neutras",p:1},
-{n:"Clicquot Browline Azul",c:"azul e cinza",img:"azul",g:"feminino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"coloridas",p:1,x:1},
+{n:"Clicquot Browline Azul",c:"azul e cinza",img:"azul",dt:"c",g:"feminino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"coloridas",p:1,x:1},
 {n:"Clicquot Maxi Marrom Escuro",c:"preto",img:"preto",g:"feminino",f:["oval","quadrado","coracao"],s:["moderno"],u:["dia"],k:"neutras",p:1},
 {n:"Clicquot Maxi Roxo",c:"roxo degradê",img:"ec_roxo",g:"feminino",f:["oval","quadrado","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:1},
 {n:"Clicquot Maxi Bege",c:"bege degradê",img:"ec_bege",g:"feminino",f:["oval","quadrado","coracao"],s:["moderno","discreto"],u:["dia","trabalho"],k:"neutras",p:1},
-{n:"Clicquot Quadrado Degradê Café",c:"café e cinza translúcido",img:"ec_degrade",g:"feminino",f:["redondo","oval"],s:["moderno","discreto"],u:["dia","tela"],k:"transparentes",p:1},
+{n:"Clicquot Quadrado Degradê Café",c:"café e cinza translúcido",img:"ec_degrade",dt:"c",g:"feminino",f:["redondo","oval"],s:["moderno","discreto"],u:["dia","tela"],k:"transparentes",p:1},
 {n:"Clicquot Quadrado Champanhe",c:"champanhe translúcido",img:"ec_champ",g:"feminino",f:["redondo","oval"],s:["discreto","classico"],u:["dia","trabalho","tela"],k:"transparentes",p:1},
 {n:"Clicquot Quadrado Taupe",c:"taupe",img:"ec_taupe",g:"feminino",f:["redondo","oval"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:1},
 {n:"Clicquot Gatinho Café e Cobre",c:"marrom e cobre",img:"ec_gatcafe",g:"feminino",f:["redondo","oval","coracao"],s:["ousado","classico"],u:["dia","trabalho"],k:"neutras",p:1},
-{n:"Clicquot Borboleta Preto e Branco",c:"preto e branco",img:"ec_borb",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:1},
-{n:"Clicquot Olho de Gato Preto",c:"preto e dourado",img:"ec_olhopreto",g:"feminino",f:["redondo","oval","coracao"],s:["ousado","classico"],u:["dia","trabalho"],k:"neutras",p:1},
-{n:"Clicquot Olho de Gato Nude",c:"nude e dourado",img:"ec_olhonude",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","classico"],u:["dia","trabalho"],k:"neutras",p:1},
-{n:"Clicquot Borboleta Vinho",c:"vinho e tartaruga",img:"ec_wine",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","classico"],u:["dia","trabalho"],k:"coloridas",p:1},
+{n:"Clicquot Borboleta Preto e Branco",c:"preto e branco",img:"ec_borb",dt:"c",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:1},
+{n:"Clicquot Olho de Gato Preto",c:"preto e dourado",img:"ec_olhopreto",dt:"c",g:"feminino",f:["redondo","oval","coracao"],s:["ousado","classico"],u:["dia","trabalho"],k:"neutras",p:1},
+{n:"Clicquot Olho de Gato Nude",c:"nude e dourado",img:"ec_olhonude",dt:"c",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","classico"],u:["dia","trabalho"],k:"neutras",p:1},
+{n:"Clicquot Borboleta Vinho",c:"vinho e tartaruga",img:"ec_wine",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","classico"],u:["dia","trabalho"],k:"coloridas",p:1},
 {n:"Clicquot Glitter Prata",c:"prata com glitter",img:"ec_glitter",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:1},
-{n:"Clicquot Aviador Prata",c:"prata e dourado claro",img:"ec_pilot",g:"feminino",f:["oval","quadrado","coracao"],s:["classico"],u:["dia"],k:"neutras",p:1,x:1},
+
 {n:"Clicquot Redondo Azul",c:"azul e prata",img:"ec_redazul",g:"feminino",f:["quadrado","oval","coracao"],s:["moderno","discreto"],u:["dia","trabalho","tela"],k:"coloridas",p:1,x:1},
 {n:"Clicquot Fio Preto Quadrado",c:"preto e prata",img:"ec_retpreto",g:"feminino",f:["redondo","oval"],s:["moderno","classico"],u:["trabalho","dia","tela"],k:"neutras",p:1},
 {n:"Clicquot Preto Clássico",c:"preto",img:"m_pretoc",g:"masculino",f:["redondo","oval","coracao"],s:["classico"],u:["dia"],k:"neutras",p:1},
@@ -1004,43 +1011,43 @@ var F=[
 {n:"Clicquot Chocolate",c:"marrom escuro",img:"m_choc",g:"masculino",f:["redondo","oval"],s:["ousado"],u:["dia"],k:"neutras",p:1},
 {n:"Clicquot Azul Marinho",c:"azul marinho",img:"m_azulm",g:"masculino",f:["quadrado","oval","coracao"],s:["classico","moderno"],u:["dia"],k:"coloridas",p:1,x:1},
 {n:"Clicquot Fio Retangular",c:"preto",img:"m_fioret",g:"masculino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"neutras",p:1},
-{n:"Clicquot Meio Aro Grafite",c:"grafite e cristal",img:"m_meioaro",g:"masculino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"neutras",p:1},
+{n:"Clicquot Meio Aro Grafite",c:"grafite e cristal",img:"m_meioaro",dt:"c",g:"masculino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"neutras",p:1},
 {n:"Clicquot Redondo Cinza Fosco",c:"cinza fosco",img:"ec_m_redondo",g:"masculino",f:["quadrado","coracao","oval"],s:["moderno","discreto"],u:["dia"],k:"neutras",p:1,x:1},
-{n:"Clicquot Browline Grafite",c:"grafite",img:"ec_m_brow",g:"masculino",f:["redondo","oval"],s:["classico","moderno"],u:["trabalho"],k:"neutras",p:1},
+{n:"Clicquot Browline Grafite",c:"grafite",img:"ec_m_brow",dt:"c",g:"masculino",f:["redondo","oval"],s:["classico","moderno"],u:["trabalho"],k:"neutras",p:1},
 {n:"Clicquot Metal Redondo Preto",c:"preto fosco",img:"ec_m_panto",g:"masculino",f:["quadrado","oval","coracao"],s:["moderno","classico"],u:["trabalho","dia"],k:"neutras",p:1,x:1},
 {n:"Clicquot Fio Fino Marinho",c:"azul marinho escuro",img:"ec_m_fino",g:"masculino",f:["redondo","oval"],s:["discreto","classico"],u:["trabalho"],k:"neutras",p:1},
 {n:"Supreme Redondo Tartaruga",c:"tartaruga",img:"i_tart",g:"feminino",f:["oval","quadrado","coracao"],s:["classico"],u:["dia"],k:"neutras",p:2,x:1},
 {n:"OOK Caramelo",c:"caramelo",img:"i_caram",g:"feminino",f:["oval","quadrado","coracao"],s:["classico","discreto"],u:["dia","trabalho"],k:"neutras",p:2},
-{n:"Supreme Névoa",c:"cinza esverdeado",img:"i_nevoa",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto"],u:["tela","dia"],k:"transparentes",p:2},
+{n:"Supreme Névoa",c:"cinza esverdeado",img:"i_nevoa",dt:"c",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto"],u:["tela","dia"],k:"transparentes",p:2},
 {n:"Supreme Rubi",c:"vermelho tartaruga",img:"i_rubi",g:"feminino",f:["redondo","oval","coracao"],s:["ousado"],u:["dia"],k:"coloridas",p:2},
 {n:"Supreme Geométrico Preto",c:"preto e tartaruga",img:"i_geom",g:"feminino",f:["redondo","oval"],s:["moderno"],u:["trabalho"],k:"neutras",p:2},
 {n:"Supreme Hexágono Cristal",c:"cristal",img:"i_hexa",g:"feminino",f:["redondo","oval"],s:["moderno"],u:["tela"],k:"transparentes",p:2,x:1},
 {n:"OOK Verde Floresta",c:"verde",img:"i_verde",g:"feminino",f:["redondo","oval"],s:["ousado"],u:["dia"],k:"coloridas",p:2},
 {n:"Supreme Redondo Cinza Mesclado",c:"cinza e vinho mesclado",img:"ec2_cinza",g:"feminino",f:["quadrado","coracao","oval"],s:["classico","discreto"],u:["dia","trabalho"],k:"neutras",p:2,x:1},
 {n:"Supreme Gatinho Tartaruga e Mel",c:"tartaruga e mel",img:"ec2_bw3046",g:"feminino",f:["redondo","oval","coracao"],s:["classico","ousado"],u:["dia","trabalho"],k:"neutras",p:2},
-{n:"OOK Redondo Preto e Tartaruga",c:"preto e tartaruga",img:"ec2_ookgat",g:"feminino",f:["quadrado","oval","coracao"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:2},
-{n:"Supreme Quadrado Degradê Bege",c:"bege degradê",img:"ec2_bege",g:"feminino",f:["oval","redondo","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"transparentes",p:2},
+{n:"OOK Redondo Preto e Tartaruga",c:"preto e tartaruga",img:"ec2_ookgat",dt:"b",g:"feminino",f:["quadrado","oval","coracao"],s:["ousado","moderno"],u:["dia"],k:"neutras",p:2},
+{n:"Supreme Quadrado Degradê Bege",c:"bege degradê",img:"ec2_bege",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"transparentes",p:2},
 {n:"Supreme Retangular Preto",c:"preto",img:"ec2_vs2562",g:"feminino",f:["redondo","oval","coracao"],s:["classico","discreto"],u:["trabalho"],k:"neutras",p:2},
-{n:"Supreme Tartaruga Claro e Vinho",c:"tartaruga clara, vinho e preto",img:"ec2_bw3223",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
+{n:"Supreme Tartaruga Claro e Vinho",c:"tartaruga clara, vinho e preto",img:"ec2_bw3223",dt:"b",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
 {n:"Supreme Hexágono Champanhe",c:"champanhe",img:"ec2_champ",g:"feminino",f:["redondo","oval"],s:["moderno"],u:["tela","dia"],k:"transparentes",p:2,x:1},
 {n:"Supreme Gatinho Vinho Mesclado",c:"vinho mesclado",img:"ec2_vs2213",g:"feminino",f:["redondo","oval"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:2},
-{n:"Carmen Vitti Geométrico",c:"cinza e vermelho",img:"g_vitti",g:"feminino",f:["redondo","oval"],s:["ousado"],u:["dia"],k:"coloridas",p:2},
+{n:"Carmen Vitti Geométrico",c:"cinza e vermelho",img:"g_vitti",dt:"c",g:"feminino",f:["redondo","oval"],s:["ousado"],u:["dia"],k:"coloridas",p:2},
 {n:"Caili Naomi Vinho",c:"vinho",img:"g_naomi",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","ousado"],u:["dia"],k:"coloridas",p:2},
 {n:"Clicquot Fio Redondo Azul",c:"azul marinho e dourado",img:"em_fioazul",g:"unissex",f:["quadrado","oval","coracao"],s:["discreto","classico"],u:["trabalho","dia"],k:"neutras",p:1},
 {n:"Caili Montreal Vinho",c:"vinho escuro",img:"g_montreal",g:"feminino",f:["quadrado","oval","coracao"],s:["moderno","classico"],u:["dia","trabalho"],k:"coloridas",p:2},
 {n:"Guess Tartaruga",c:"tartaruga escura",img:"g_guess",g:"feminino",f:["redondo","oval","coracao"],s:["classico"],u:["dia","trabalho"],k:"neutras",p:2},
 {n:"Guess Jeans Preto",c:"preto",img:"g_guessj",g:"feminino",f:["redondo","oval"],s:["moderno","ousado"],u:["dia","trabalho"],k:"neutras",p:2},
 {n:"Hickmann Azul",c:"azul acinzentado",img:"g_hickazul",g:"feminino",f:["redondo","oval","coracao"],s:["moderno"],u:["dia"],k:"coloridas",p:2,x:1},
-{n:"Carmim Branco",c:"branco e prata",img:"g_carmim",g:"feminino",f:["oval","quadrado","coracao"],s:["moderno","discreto"],u:["dia"],k:"neutras",p:2},
-{n:"GAP Browline",c:"preto e prata",img:"g_gap",g:"feminino",f:["redondo","oval"],s:["moderno","classico"],u:["trabalho"],k:"neutras",p:2,x:1},
+{n:"Carmim Branco",c:"branco e prata",img:"g_carmim",dt:"c",g:"feminino",f:["oval","quadrado","coracao"],s:["moderno","discreto"],u:["dia"],k:"neutras",p:2},
+{n:"GAP Browline",c:"preto e prata",img:"g_gap",dt:"c",g:"feminino",f:["redondo","oval"],s:["moderno","classico"],u:["trabalho"],k:"neutras",p:2,x:1},
 {n:"Ana Hickmann Redondo Prata",c:"prata",img:"ec3_anah",g:"feminino",f:["quadrado","oval","coracao"],s:["discreto","classico"],u:["dia","tela"],k:"neutras",p:2},
 {n:"Sabrina Sato Borboleta Prata",c:"prata e preto",img:"ec3_sato",g:"feminino",f:["oval","quadrado","redondo"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:2},
 {n:"Hickmann Borboleta Rosé e Marrom",c:"rosé e marrom",img:"ec3_hick",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","discreto"],u:["dia","trabalho"],k:"coloridas",p:2},
-{n:"Cavalera Meio Aro",c:"preto e cristal",img:"m2_cavalera",g:"masculino",f:["oval","redondo"],s:["classico","moderno"],u:["trabalho"],k:"neutras",p:2},
+{n:"Cavalera Meio Aro",c:"preto e cristal",img:"m2_cavalera",dt:"c",g:"masculino",f:["oval","redondo"],s:["classico","moderno"],u:["trabalho"],k:"neutras",p:2},
 {n:"Speedo Redondo",c:"grafite e azul",img:"m2_speedo1",g:"masculino",f:["quadrado","coracao"],s:["moderno","discreto"],u:["dia","esporte"],k:"neutras",p:2,x:1},
-{n:"Speedo Meio Aro",c:"grafite",img:"m2_speedo2",g:"masculino",f:["oval","redondo","coracao"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
-{n:"HB Duotech",c:"preto e vermelho",img:"m2_hb",g:"masculino",f:["oval","redondo"],s:["moderno","ousado"],u:["dia","esporte"],k:"coloridas",p:2,x:1},
-{n:"Caili Preto e Vermelho",c:"preto e vermelho",img:"m2_caili",g:"masculino",f:["oval","redondo"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
+{n:"Speedo Meio Aro",c:"grafite",img:"m2_speedo2",dt:"c",g:"masculino",f:["oval","redondo","coracao"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
+{n:"HB Duotech",c:"preto e vermelho",img:"m2_hb",dt:"c",g:"masculino",f:["oval","redondo"],s:["moderno","ousado"],u:["dia","esporte"],k:"coloridas",p:2,x:1},
+{n:"Caili Preto e Vermelho",c:"preto e vermelho",img:"m2_caili",dt:"c",g:"masculino",f:["oval","redondo"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
 {n:"Akira Aviador Preto",c:"preto",img:"m2_akira1",g:"masculino",f:["oval","quadrado","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"neutras",p:2},
 {n:"Supreme Cinza Cristal",c:"cinza translúcido",img:"m2_supreme",g:"masculino",f:["quadrado","oval"],s:["discreto","moderno"],u:["dia","tela"],k:"transparentes",p:2,x:1},
 {n:"Akira Tartaruga",c:"tartaruga escura",img:"m2_akira2",g:"masculino",f:["redondo","oval","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:2},
@@ -1049,7 +1056,7 @@ var F=[
 {n:"Victor Hugo Rosé",c:"rosé translúcido",img:"p_vh1",g:"feminino",f:["quadrado","coracao","oval"],s:["classico","discreto"],u:["dia","trabalho"],k:"transparentes",p:3},
 {n:"Furla Verde Mesclado",c:"verde mesclado",img:"p_furla",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:3},
 {n:"Victor Hugo Mesclado",c:"marrom e azul",img:"p_vh2",g:"feminino",f:["quadrado","oval","coracao"],s:["classico","discreto"],u:["trabalho","dia"],k:"coloridas",p:3},
-{n:"Victor Hugo Gatinho",c:"rosé e tartaruga",img:"p_vh3",g:"feminino",f:["quadrado","oval","redondo"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:3},
+{n:"Victor Hugo Gatinho",c:"rosé e tartaruga",img:"p_vh3",dt:"c",g:"feminino",f:["quadrado","oval","redondo"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:3},
 {n:"Victor Hugo Gatinho Vinho",c:"vinho translúcido",img:"p_vh_gatvinho",g:"feminino",f:["redondo","oval","quadrado"],s:["ousado","classico"],u:["dia","trabalho"],k:"coloridas",p:3},
 {n:"Victor Hugo Gatinho Tartaruga Clara",c:"tartaruga clara",img:"p_vh_gattart",g:"feminino",f:["redondo","oval","quadrado"],s:["ousado","classico"],u:["dia","trabalho"],k:"neutras",p:3},
 {n:"Victor Hugo Metal Rosé",c:"rosé e dourado",img:"p_vh_metalrose",g:"feminino",f:["quadrado","oval","coracao"],s:["classico","discreto"],u:["trabalho","dia"],k:"coloridas",p:3},
@@ -1081,34 +1088,34 @@ var F=[
 {n:"Just Cavalli Vinho",c:"vinho e laranja",img:"pf2_cav1",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:3},
 {n:"Moschino Violeta",c:"violeta e prata",img:"pf2_mosch",g:"feminino",f:["quadrado","oval","redondo"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:3},
 {n:"Anima Rosé",c:"dourado rosé",img:"pf2_anima1",g:"feminino",f:["redondo","oval","quadrado"],s:["discreto","moderno"],u:["dia","trabalho"],k:"neutras",p:3},
-{n:"Police Meio Aro",c:"dourado e cristal",img:"pf2_police",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:3,x:1},
-{n:"Anima Tartaruga",c:"dourado e tartaruga",img:"pf2_anima2",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"neutras",p:3},
-{n:"Vogue Meio Aro",c:"dourado rosé",img:"pf2_vogue",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","classico"],u:["trabalho","tela"],k:"neutras",p:3},
-{n:"Yalea Redondo",c:"preto e dourado",img:"pf2_yalea",g:"feminino",f:["quadrado","oval","coracao"],s:["moderno","discreto"],u:["dia","tela"],k:"neutras",p:3,x:1},
+{n:"Police Meio Aro",c:"dourado e cristal",img:"pf2_police",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:3,x:1},
+{n:"Anima Tartaruga",c:"dourado e tartaruga",img:"pf2_anima2",dt:"c",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"neutras",p:3},
+{n:"Vogue Meio Aro",c:"dourado rosé",img:"pf2_vogue",dt:"c",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","classico"],u:["trabalho","tela"],k:"neutras",p:3},
+
 {n:"Sabrina Sato Titanium",c:"rosé e prata",img:"pf2_sato",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","classico"],u:["dia","trabalho"],k:"neutras",p:3},
 {n:"Just Cavalli Metal Preto",c:"preto e dourado",img:"pf2_cav2",g:"feminino",f:["oval","redondo","quadrado"],s:["moderno","ousado"],u:["dia","trabalho"],k:"neutras",p:3},
 {n:"Stepper Titanium",c:"dourado",img:"pf2_stepper",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:3},
 {n:"Yalea Vinho",c:"vinho e verde",img:"if2_yalea",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
 {n:"Furla Preto",c:"preto e dourado",img:"if2_furla",g:"feminino",f:["redondo","oval","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:2},
-{n:"Victor Hugo Preto e Bronze",c:"preto e bronze",img:"if2_vh",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"neutras",p:2},
+{n:"Victor Hugo Preto e Bronze",c:"preto e bronze",img:"if2_vh",dt:"c",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"neutras",p:2},
 {n:"Guess Azul Marmorizado",c:"azul marmorizado",img:"if2_guess1",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:2},
 {n:"Guess Cinza",c:"cinza e dourado",img:"if2_guess2",g:"feminino",f:["quadrado","oval","coracao"],s:["moderno","discreto"],u:["dia","tela"],k:"transparentes",p:2,x:1},
-{n:"Kipling Rosé",c:"rosé e dourado",img:"if2_kipling",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"coloridas",p:2},
+{n:"Kipling Rosé",c:"rosé e dourado",img:"if2_kipling",dt:"c",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"coloridas",p:2},
 {n:"Ana Hickmann Dourado",c:"dourado e branco",img:"if2_anah",g:"feminino",f:["redondo","oval","quadrado"],s:["discreto","classico"],u:["trabalho","dia"],k:"neutras",p:2},
 {n:"Guess Azul Mesclado",c:"azul mesclado",img:"if2_guess3",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","ousado"],u:["dia"],k:"coloridas",p:2},
-{n:"Guess Vinho e Dourado",c:"vinho e dourado",img:"if2_guess4",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"coloridas",p:2},
+{n:"Guess Vinho e Dourado",c:"vinho e dourado",img:"if2_guess4",dt:"c",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["trabalho","dia"],k:"coloridas",p:2},
 {n:"Guess Rosa Mesclado",c:"rosa mesclado",img:"if2_guess5",g:"feminino",f:["redondo","oval","coracao"],s:["moderno","ousado"],u:["dia"],k:"coloridas",p:2},
 {n:"John John Tartaruga",c:"tartaruga",img:"jj_tart",g:"unissex",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:3},
 {n:"John John Metal Bronze",c:"bronze",img:"jj_metal",g:"unissex",f:["quadrado","oval","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"neutras",p:3},
-{n:"John John Browline Rosé",c:"rosé e marrom",img:"jj_brow1",g:"unissex",f:["quadrado","oval","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:3},
-{n:"John John Browline Azul",c:"azul e prata",img:"jj_brow2",g:"unissex",f:["quadrado","oval"],s:["moderno","ousado"],u:["dia"],k:"coloridas",p:3},
+{n:"John John Browline Rosé",c:"rosé e marrom",img:"jj_brow1",dt:"c",g:"unissex",f:["quadrado","oval","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:3},
+{n:"John John Browline Azul",c:"azul e prata",img:"jj_brow2",dt:"c",g:"unissex",f:["quadrado","oval"],s:["moderno","ousado"],u:["dia"],k:"coloridas",p:3},
 {n:"John John Mel",c:"mel e caramelo",img:"jj_mel",g:"unissex",f:["oval","quadrado","redondo"],s:["classico","moderno"],u:["dia","trabalho"],k:"coloridas",p:3},
 {n:"John John Azul Mesclado",c:"azul mesclado",img:"jj_azulm",g:"unissex",f:["quadrado","oval","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:3},
 {n:"John John Preto Quadrado",c:"preto e dourado",img:"jj_preto",g:"masculino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia","trabalho"],k:"neutras",p:3},
 {n:"John John Laranja",c:"laranja",img:"jj_laranja",g:"unissex",f:["oval","quadrado","redondo"],s:["ousado"],u:["dia"],k:"coloridas",p:3},
 {n:"John John Cinza Cristal",c:"cinza translúcido",img:"jj_cinza",g:"unissex",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["dia","tela","trabalho"],k:"transparentes",p:3},
 {n:"John John Azul Cristal",c:"azul translúcido",img:"jj_azulc",g:"unissex",f:["oval","redondo","quadrado"],s:["classico","moderno"],u:["dia","tela"],k:"transparentes",p:3},
-{n:"Akira Meio Aro Azul",c:"azul escuro e cristal",img:"em_meioaro",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"coloridas",p:1},
+{n:"Akira Meio Aro Azul",c:"azul escuro e cristal",img:"em_meioaro",dt:"c",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"coloridas",p:1},
 {n:"Supreme Redondo Prata",c:"prata",img:"em_supreme",g:"masculino",f:["quadrado","oval","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"neutras",p:1,x:1},
 {n:"Akira Duplo Aro Prata",c:"prata e grafite",img:"em_aviador2",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","dia"],k:"neutras",p:1},
 {n:"Akira Metal Grafite",c:"grafite",img:"em_grafite",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:1},
@@ -1123,29 +1130,29 @@ var F=[
 {n:"HB Duotech Preto e Azul",c:"preto e azul",img:"im_hb1",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","classico"],u:["dia","trabalho"],k:"neutras",p:2},
 {n:"HB Polytech Grafite",c:"grafite",img:"im_hb2",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
 {n:"Reebok Verde Mesclado",c:"verde mesclado",img:"im_rbk3",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["dia","trabalho"],k:"coloridas",p:2,x:1},
-{n:"Reebok Meio Aro Preto",c:"preto e vermelho",img:"im_rbk4",g:"masculino",f:["oval","redondo","coracao"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
+{n:"Reebok Meio Aro Preto",c:"preto e vermelho",img:"im_rbk4",dt:"c",g:"masculino",f:["oval","redondo","coracao"],s:["classico","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
 
-{n:"HB Ductenium Meio Aro Azul",c:"azul escuro",img:"im_hb4",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","tela"],k:"coloridas",p:2},
+{n:"HB Ductenium Meio Aro Azul",c:"azul escuro",img:"im_hb4",dt:"c",g:"masculino",f:["oval","redondo","coracao"],s:["classico","moderno"],u:["trabalho","tela"],k:"coloridas",p:2},
 {n:"Reebok Metal Grafite",c:"grafite e prata",img:"im_rbk5",g:"masculino",f:["oval","redondo","quadrado"],s:["moderno","discreto"],u:["trabalho","tela"],k:"neutras",p:2},
 {n:"unltd Metal Grafite",c:"grafite",img:"im_unltd",g:"masculino",f:["oval","redondo","coracao"],s:["moderno","classico"],u:["trabalho","dia"],k:"neutras",p:2},
 {n:"La Belle Azul Petróleo",c:"azul petróleo e dourado",img:"ef_azul",g:"feminino",f:["oval","redondo","quadrado"],s:["moderno","discreto"],u:["dia","trabalho"],k:"coloridas",p:1},
-{n:"La Belle Meio Aro Azul",c:"azul e prata",img:"ef_meioaro",g:"feminino",f:["oval","redondo","coracao"],s:["classico","ousado"],u:["trabalho","dia"],k:"coloridas",p:1},
+{n:"La Belle Meio Aro Azul",c:"azul e prata",img:"ef_meioaro",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["classico","ousado"],u:["trabalho","dia"],k:"coloridas",p:1},
 {n:"La Belle Champagne",c:"champagne e dourado",img:"ef_rose",g:"feminino",f:["quadrado","oval","coracao"],s:["discreto","classico"],u:["dia","trabalho"],k:"neutras",p:1,x:1},
-{n:"La Belle Preto Poligonal",c:"preto e dourado",img:"ef_preto1",g:"feminino",f:["oval","redondo","quadrado"],s:["moderno","classico"],u:["dia","trabalho"],k:"neutras",p:1},
+
 {n:"La Belle Gatinho Preto",c:"preto e dourado",img:"ef_gatinho",g:"feminino",f:["redondo","oval","quadrado"],s:["classico","ousado"],u:["dia"],k:"neutras",p:1},
 {n:"La Belle Dourado Poligonal",c:"dourado",img:"ef_poli",g:"feminino",f:["oval","redondo","coracao"],s:["discreto","moderno"],u:["dia","tela"],k:"neutras",p:1},
 {n:"La Belle Dourado Hexagonal",c:"dourado e branco",img:"ef_hexa",g:"feminino",f:["oval","redondo","quadrado"],s:["discreto","moderno"],u:["dia","tela"],k:"neutras",p:1},
-{n:"La Belle Vinho e Prata",c:"vinho e prata",img:"ef_vinhoprata",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"coloridas",p:1},
+{n:"La Belle Vinho e Prata",c:"vinho e prata",img:"ef_vinhoprata",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"coloridas",p:1},
 {n:"La Belle Vinho Redondo",c:"vinho e dourado",img:"ef_vinhored",g:"feminino",f:["quadrado","oval","coracao"],s:["classico","discreto"],u:["dia","trabalho"],k:"coloridas",p:1,x:1},
-{n:"La Belle Vinho Gatinho",c:"vinho e prata",img:"ef_vinhogat",g:"feminino",f:["redondo","oval","quadrado"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:1},
+
 {n:"La Belle Gatinho Azul Marinho",c:"azul marinho",img:"ef2_navy",g:"feminino",f:["oval","redondo","quadrado"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:1},
 {n:"La Belle Lilás Translúcido",c:"lilás translúcido",img:"ef2_lilas",g:"feminino",f:["oval","redondo","quadrado"],s:["discreto","moderno"],u:["dia","tela"],k:"transparentes",p:1},
-{n:"La Belle Gatinho Tartaruga Azul",c:"tartaruga e azul",img:"ef2_tart",g:"feminino",f:["oval","quadrado","redondo"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:1},
-{n:"La Belle Gatinho Preto Mesclado",c:"preto e cinza mesclado",img:"ef2_mescl",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["dia","trabalho"],k:"neutras",p:1},
+{n:"La Belle Gatinho Tartaruga Azul",c:"tartaruga e azul",img:"ef2_tart",dt:"b",g:"feminino",f:["oval","quadrado","redondo"],s:["ousado","classico"],u:["dia"],k:"coloridas",p:1},
+{n:"La Belle Gatinho Preto Mesclado",c:"preto e cinza mesclado",img:"ef2_mescl",dt:"b",g:"feminino",f:["oval","redondo","quadrado"],s:["classico","ousado"],u:["dia","trabalho"],k:"neutras",p:1},
 {n:"La Belle Balgriff",c:"cristal e prata",img:"ef2_balgriff",g:"feminino",f:["oval","quadrado","coracao"],s:["discreto","moderno"],u:["trabalho","tela","dia"],k:"transparentes",p:1,x:1},
-{n:"La Belle Verde Água Geométrico",c:"verde água e preto",img:"ef2_teal",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:1},
+{n:"La Belle Verde Água Geométrico",c:"verde água e preto",img:"ef2_teal",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["ousado","moderno"],u:["dia"],k:"coloridas",p:1},
 {n:"La Belle Rosé Translúcido",c:"rosé translúcido",img:"ef2_rose",g:"feminino",f:["oval","redondo","quadrado"],s:["discreto","classico"],u:["dia","trabalho","tela"],k:"transparentes",p:1},
-{n:"La Belle Preto Listrado",c:"preto e vinho",img:"ef2_listr",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"neutras",p:1},
+{n:"La Belle Preto Listrado",c:"preto e vinho",img:"ef2_listr",dt:"c",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"neutras",p:1},
 {n:"La Belle Cristal",c:"cristal",img:"ef2_cristal",g:"feminino",f:["oval","redondo","quadrado"],s:["discreto","moderno"],u:["dia","tela","trabalho"],k:"transparentes",p:1},
 {n:"La Belle Vinho Geométrico",c:"vinho",img:"ef2_vinho",g:"feminino",f:["oval","redondo","coracao"],s:["moderno","ousado"],u:["dia","trabalho"],k:"coloridas",p:1}
 ];
@@ -1155,6 +1162,19 @@ oval:['<ellipse cx="32" cy="37" rx="22" ry="30"/>',33],
 quadrado:['<rect x="8" y="10" width="48" height="54" rx="10"/>',34],
 coracao:['<path d="M7 28 Q7 9 32 9 Q57 9 57 28 Q57 46 32 67 Q7 46 7 28Z"/>',30]}[k],y=d[1];
 return '<svg viewBox="0 0 64 74"><g fill="'+Y+'" stroke="'+M+'" stroke-width="3" stroke-linejoin="round">'+d[0]+'</g><g fill="none" stroke="'+M+'" stroke-width="2.4" stroke-linecap="round"><circle cx="22" cy="'+y+'" r="6.5"/><circle cx="42" cy="'+y+'" r="6.5"/><path d="M28.5 '+y+'h7"/><path d="M25 '+(y+17)+'q7 6 14 0"/></g></svg>'}
+function gi(k){var Y="#fcd321",M="#830101",S='stroke="'+M+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"',
+O='<path d="M9 63 Q10 49 32 47 Q54 49 55 63Z" fill="'+Y+'" '+S+'/>',
+H='<ellipse cx="32" cy="28" rx="12" ry="15" fill="'+Y+'" '+S+'/>',
+E='<circle cx="27.5" cy="27.5" r="1.7" fill="'+M+'"/><circle cx="36.5" cy="27.5" r="1.7" fill="'+M+'"/>',
+B='<path d="M29 35.5 q3 2.2 6 0" fill="none" '+S+'/>',
+F='<path d="M17.5 54 Q15 32 18.5 20 Q23 9 32 9 Q41 9 45.5 20 Q49 32 46.5 54 Q40 47 32 47 Q24 47 17.5 54Z" fill="'+M+'" '+S+'/>'+O+H+'<path d="M19.6 27 Q19 12 32 12 Q45 12 44.4 27 Q43 19 37 16.5 Q31 21 19.6 27Z" fill="'+M+'" '+S+'/>'+E+B,
+X=O+H+'<path d="M19.6 25 Q19 10 32 10.5 Q45 10 44.4 25 Q43 17 32 16.5 Q21 17 19.6 25Z" fill="'+M+'" '+S+'/><path d="M20 29 Q20 45 32 45 Q44 45 44 29 Q43 36 38 36 Q32 33.5 26 36 Q21 36 20 29Z" fill="'+M+'" '+S+'/>'+E+'<path d="M29.5 38.5 q2.5 1.8 5 0" fill="none" stroke="'+Y+'" stroke-width="2" stroke-linecap="round"/>',
+G='<g fill="none" stroke="'+M+'" stroke-width="2.2" stroke-linecap="round"><circle cx="27" cy="27.5" r="4.3"/><circle cx="37" cy="27.5" r="4.3"/><path d="M31.3 27 Q32 26 32.7 27M22.7 27 L20.2 26M41.3 27 L43.8 26"/></g>',
+_N=O+H+'<path d="M19.6 27 Q18 10 32 10 Q46 10 44.4 27 Q43 20 40.5 18.5 Q38.5 22 35.5 19 Q32.5 22.5 29.5 19 Q26.5 22 24 18.5 Q21 20 19.6 27Z" fill="'+M+'" '+S+'/><circle cx="27.5" cy="27.5" r="1.5" fill="'+M+'"/><circle cx="36.5" cy="27.5" r="1.5" fill="'+M+'"/>'+G+B,
+vb="4 5 56 59",h;
+if(k=="feminina")h=F;else if(k=="masculina")h=X;
+else{h='<g transform="translate(-6 0)">'+F+'</g><g transform="translate(46 0)">'+X+'</g>';vb="2 5 100 59"}
+return '<span class="gi ic"><svg viewBox="'+vb+'" style="width:auto;height:62px">'+h+'</svg></span>'}
 function si(k){var m={classico:["round","tartaruga"],moderno:["rect","preto"],ousado:["cat","vermelho"],discreto:["oval","transparente"]}[k];return '<span class="gi">'+frame(m[0],m[1])+'</span>'}
 function ui(k){var P='fill="#fcd321" stroke="#830101" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',m={
 dia:'<path d="M10 32 L32 12 L54 32 V52 H10Z" '+P+'/><path d="M27 52 V38 H37 V52" fill="#fff3e6" stroke="#830101" stroke-width="3" stroke-linejoin="round"/>',
@@ -1165,7 +1185,7 @@ return '<span class="gi ic"><svg viewBox="0 0 64 64">'+m+'</svg></span>'}
 function ci(k){var d={neutras:[["#1b1d24"],["#8a5a2b"],["#c9a227"]],coloridas:[["#b3262e"],["#2b4a8a"],["#ff9304"]],transparentes:[["#d6ecf8","#5b8fb0"],["#eaf6fc","#5b8fb0"],["#cfe6f3","#5b8fb0"]]}[k],h='';d.forEach(function(c,i){h+='<circle cx="'+(16+i*32)+'" cy="16" r="12" fill="'+c[0]+'" stroke="'+(c[1]||"#fff3e6")+'" stroke-width="2.5"/>'});return '<span class="gi sw"><svg viewBox="0 0 96 32">'+h+'</svg></span>'}
 function pi(k){var n=+k,h='';for(var i=1;i<=3;i++)h+='<b'+(i>n?' class="off"':'')+'>$</b>';return '<span class="gi pr">'+h+'</span>'}
 var Q=[
-{k:"g",q:"Pra quem é a armação?",hint:"Assim a gente mostra só o que faz sentido pra você. Pode escolher \"Tanto faz\".",o:[["feminina","Feminina","Mostramos modelos femininos e unissex"],["masculina","Masculina","Mostramos modelos masculinos e unissex"],["tanto","Tanto faz","Mostramos só modelos que ficam bem em todo mundo"]]},
+{k:"g",q:"Pra quem é a armação?",hint:"Assim a gente mostra só o que faz sentido pra você. Pode escolher \"Tanto faz\".",o:[["feminina","Feminina","Mostramos modelos femininos"],["masculina","Masculina","Mostramos modelos masculinos"],["tanto","Tanto faz","Mostramos só modelos que ficam bem em todo mundo"]]},
 {k:"f",q:"Qual é o formato do seu rosto?",face:1,hint:"Olha uma selfie sua de frente, com o cabelo preso. Sem pressão: escolhe o que mais parece com você 💛",o:[["redondo","Redondo","Largura e altura parecidas, bochechas e queixo arredondadinhos"],["oval","Oval","Mais comprido que largo, com traços suaves"],["quadrado","Quadrado","Testa, bochechas e maxilar na mesma largura, com maxilar marcado"],["coracao","Coração","Testa mais larga e queixo fininho, quase em ponta"]]},
 {k:"s",q:"Qual estilo é a sua cara?",hint:"Pensa no seu jeito de se vestir no dia a dia.",o:[["classico","Clássico","Elegante, daquelas que nunca saem de moda"],["moderno","Moderno","Prático, atual e do meu jeito"],["ousado","Ousado","Quero chamar atenção!"],["discreto","Discreto","Gosto de algo mais levinho"]]},
 {k:"u",q:"Onde você mais vai usar?",hint:"Pensa onde ele vai ficar mais tempo no seu rosto.",o:[["dia","No dia a dia","Rua, passeio, correria da rotina"],["trabalho","No trabalho","Reunião, escritório, atendimento"],["tela","Em frente às telas","Computador, celular, estudos"],["esporte","Em movimento","Academia, corrida, ar livre"]]},
@@ -1181,12 +1201,14 @@ function head(){return '<div class="brand"><img src="'+LOGO+'" alt="'+OTICA+'"><
 function start(){step=-1;A={};
  app.innerHTML=head()+'<h1>Qual armação tem a sua cara?</h1><p class="lead">6 perguntas rápidas e a gente escolhe 3 armações da loja pra você.</p><div class="steps3"><div><b>1</b>Você responde</div><div><b>2</b>A gente escolhe</div><div><b>3</b>Você prova</div></div><button class="cta" id="go">Começar</button><p class="note" style="text-align:center">1 minutinho · sem cadastro</p>';
  document.getElementById("go").onclick=function(){track("quiz_start");step=0;ask()}}
+var PRE={};
 function ask(){
  var q=Q[step],two=q.face||q.o.length==4?" two":"";
- var h=head()+'<div class="bar"><i style="width:'+(step/Q.length*100)+'%"></i></div><button class="back" id="bk">Voltar</button><h2>'+q.q+'</h2>'+'<div class="opts'+(q.face||q.k=="s"||q.k=="u"?" two":q.k=="g"?"":" lst")+'">';
- q.o.forEach(function(o){h+='<button class="opt" data-v="'+o[0]+'">'+(q.k=="g"?"":q.face?fi(o[0]):q.k=="s"?si(o[0]):q.k=="u"?ui(o[0]):q.k=="k"?ci(o[0]):pi(o[0]))+'<strong>'+o[1]+'</strong>'+(q.k=="g"?'':'<span>'+o[2]+'</span>')+'</button>'});
+ var h=head()+'<div class="bar"><i style="width:'+(step/Q.length*100)+'%"></i></div><button class="back" id="bk">Voltar</button><h2>'+q.q+'</h2>'+'<div class="opts'+(q.face||q.k=="s"||q.k=="u"?" two":q.k=="g"?" two g2c":" lst")+'">';
+ q.o.forEach(function(o){h+='<button class="opt" data-v="'+o[0]+'">'+(q.k=="g"?gi(o[0]):q.face?fi(o[0]):q.k=="s"?si(o[0]):q.k=="u"?ui(o[0]):q.k=="k"?ci(o[0]):pi(o[0]))+'<strong>'+o[1]+'</strong>'+'<span>'+o[2]+'</span>'+'</button>'});
  app.innerHTML=h+'</div>';
  document.getElementById("bk").onclick=function(){step==0?start():(step--,ask())};
+ if(step==Q.length-1&&window.IMGS_READY)setTimeout(function(){var ant=A[q.k];app.querySelectorAll(".opt").forEach(function(b){var v=b.getAttribute("data-v");A[q.k]=q.k=="p"?+v:v;try{pick().forEach(function(x){if(x.f.img&&IMGS[x.f.img]&&!PRE[x.f.img]){PRE[x.f.img]=new Image();PRE[x.f.img].src=IMGS[x.f.img]}})}catch(e){}});A[q.k]=ant},50); /* última pergunta: já baixa as fotos de cada resultado possível, pra aparecerem na hora */
  Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){var v=b.getAttribute("data-v");track("quiz_answer",{pergunta:q.k,resposta:v});A[q.k]=q.k=="p"?+v:v;step++;step<Q.length?ask():result()}});
  window.scrollTo(0,0)}
 function score(f){var s=0;if(f.f.indexOf(A.f)>-1)s+=3;if(f.s.indexOf(A.s)>-1)s+=2;if(f.u.indexOf(A.u)>-1)s+=2;if(f.k==A.k)s+=1;s+=f.p==A.p?1:(Math.abs(f.p-A.p)==1?.4:0);return s}
@@ -1202,6 +1224,9 @@ var ROSTO={
  coracao:"Pro seu rosto em formato de coração, armações mais largas embaixo, como aviador e gatinho arredondado, equilibram a testa e o queixo."
 };
 
+/* armações cuja foto tem algum defeitinho: aparecem só como 3ª opção do quiz.
+   Pra tirar uma daqui, é só apagar o nome da lista. */
+var FOTO_3A=[];
 /* tópicos do quadro vinho do resultado, conforme o estilo */
 var TOPICOS={
  classico:["Passa confiança e sofisticação","Nunca sai de moda"],
@@ -1270,11 +1295,26 @@ function frasesArmacao(r,ROLE){var usadas={},out=[];
   out.push(txt)});
  return out}
 
-function result(){
- if(!window.IMGS_READY){app.innerHTML=head()+'<div class="hero"><h2>Quase lá!</h2><p>Estamos escolhendo as armações pra você.</p></div>';setTimeout(result,400);return}
+/* escolhe as 3 armações do resultado com as respostas atuais (A) */
+function pick(){
  var pool=F.filter(function(f){return f.img&&(!window.temProvador||window.temProvador(f.img))}).filter(function(f){return A.g=="feminina"?f.g!="masculino":A.g=="masculina"?f.g!="feminino":(f.x||f.g=="unissex")});
  var same=pool.filter(function(f){return f.p==A.p}),real=same.filter(function(f){return f.img});pool=real.length>=3?real:(same.length?same:pool);
- var r=pool.map(function(f,i){return {f:f,s:score(f),i:i,c:f.k==A.k?1:0}}).sort(function(a,b){return b.c-a.c||b.s-a.s||a.i-b.i}).slice(0,3);
+ var ord=pool.map(function(f,i){return {f:f,s:score(f),i:i,c:f.k==A.k?1:0}}).sort(function(a,b){return b.c-a.c||b.s-a.s||a.i-b.i});
+ /* armações com foto imperfeita só entram como 3ª opção */
+ var boas=ord.filter(function(x){return FOTO_3A.indexOf(x.f.n)<0}),r=boas.slice(0,2);
+ var resto=ord.filter(function(x){return r.indexOf(x)<0});if(resto.length&&r.length<3)r.push(resto[0]);
+ while(r.length<3&&r.length<ord.length){var nx=ord.filter(function(x){return r.indexOf(x)<0})[0];if(!nx)break;r.push(nx)}
+ /* visagismo (Bárbara Sóis): sempre que der, uma das 3 é de duas cores/texturas (dt).
+    Rosto de base suave (redondo, coração) pede a diferença embaixo ("b"); base densa (quadrado) pede em cima ("c"); oval aceita os dois.
+    Só entra se respeitar as linhas do rosto e o estilo que o cliente escolheu; entra no lugar da 3ª opção */
+ if(!r.some(function(x){return x.f.dt})){var lado=A.f=="quadrado"?"c":(A.f=="redondo"||A.f=="coracao")?"b":"";
+  var cand=ord.filter(function(x){return x.f.dt&&(!lado||x.f.dt==lado)&&r.indexOf(x)<0&&x.f.f.indexOf(A.f)>-1&&x.f.s.indexOf(A.s)>-1})[0]; /* ord já vem com a cor escolhida na frente e por pontos */
+  if(cand){if(r.length>=3)r[2]=cand;else r.push(cand)}}
+ return r}
+function result(){
+ try{localStorage.setItem("qzfeito","1")}catch(e){}
+ if(!window.IMGS_READY){app.innerHTML=head()+'<div class="hero"><h2>Quase lá!</h2><p>Estamos escolhendo as armações pra você.</p></div>';setTimeout(result,400);return}
+ var r=pick();
  var h=head()+'<div class="bar"><i style="width:100%"></i></div><div class="hero"><h2>Achamos '+r.length+(r.length==1?' armação':' armações')+' com a sua cara!</h2><p>Seu estilo é <b>'+ARQ[A.s][0]+'</b>.</p><ul class="tops">'+TOPICOS[A.s].concat([(r.length==1?'Escolhida':'Escolhidas')+' pro seu rosto '+LB.f[A.f]+' e '+USO_TXT[A.u]]).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
  var BOLD=function(f){return (f.s[0]=="ousado"?3:f.s.indexOf("ousado")>-1?2:0)+(f.k=="coloridas"?1:0)-(f.s[0]=="discreto"?2:f.s[0]=="classico"?1:0)};
  var ROLE=[];if(r.length>1){var ord=r.map(function(x,i){return i}).sort(function(a,b){return BOLD(r[b].f)-BOLD(r[a].f)||a-b});r.forEach(function(x,i){ROLE[i]="Coringa"});if(BOLD(r[ord[0]].f)>=2)ROLE[ord[0]]="Pra se destacar";r.forEach(function(x,i){if(BOLD(x.f)>=3)ROLE[i]="Pra se destacar"});var lo=ord[ord.length-1];if(BOLD(r[lo].f)<=0&&ROLE[lo]!="Pra se destacar")ROLE[lo]="Pra combinar"}
@@ -1392,8 +1432,9 @@ function waLink(f,msg){var n=numero(f);return n?"https://wa.me/"+n+"?text="+enco
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}
 function waBtn(id,label){return '<a class="btn wa" id="'+id+'" target="_blank" rel="noopener" href="#">'+WAICON+esc(label)+'</a>'}
 /* o link fica pronto ANTES do toque (algumas telas não deixam trocar o link na hora do clique) */
-function bindWa(id,ferr0,build,valid){var a=$(id);if(!a)return;var ferr=ferr0;
-  function upd(){try{ferr=(typeof ferr0=="function")?ferr0():ferr0;var u=waLink(ferr,build());a.setAttribute("href",u||"#")}catch(er){}}
+function bindWa(id,ferr0,build,valid,pronto){var a=$(id);if(!a)return;var ferr=ferr0;
+  function upd(){try{if(pronto&&!pronto()){a.removeAttribute("href");a.removeAttribute("target");return} /* formulário incompleto: o botão não é link, não abre o WhatsApp */
+   ferr=(typeof ferr0=="function")?ferr0():ferr0;var u=waLink(ferr,build());a.setAttribute("href",u||"#");a.setAttribute("target","_blank")}catch(er){}}
   upd();
   ["pointerdown","touchstart","mousedown","focus"].forEach(function(ev){a.addEventListener(ev,upd,{passive:true})});
   var root=a.closest(".scr,.sheet")||document;
@@ -1737,7 +1778,7 @@ function pedido(p,direto){if(p.loja)return pedidoLoja(p,direto);var val={},ng=0,
  bindWa("kw",p.id=="visita"?function(){var vm=CONFIG.visita.motivoDestino||{};return vm[val.motivo]||"visita"}:p.id,function(){var m=p.msg+"\n";L.forEach(function(k){if(val[k])m+="\n"+CAMPOS[k].linha+": "+val[k]});return m},
   function(){var e=estado();atualiza();if(!e.t)return true;
    var a=$(e.alvo);if(a){each(".need",V.tool,function(x){x.classList.remove("need")});a.classList.add("need");try{a.scrollIntoView({behavior:"smooth",block:"center"})}catch(_){a.scrollIntoView()}var inp=a.querySelector("input,textarea");if(inp)setTimeout(function(){try{inp.focus({preventScroll:true})}catch(_){}},400)}
-   var kf=$("kf");kf.classList.remove("pisca");void kf.offsetWidth;kf.classList.add("pisca");return false});
+   var kf=$("kf");kf.classList.remove("pisca");void kf.offsetWidth;kf.classList.add("pisca");return false},function(){return !estado().t});
  window.scrollTo(0,0)}
 
 /* ---------- A LOJA ---------- */
@@ -1969,10 +2010,11 @@ function instClick(){track("instalar_clicou",{sistema:ehIOS()?(iosTopo()?"ios_to
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();IP=e;instBtn()});
 window.addEventListener("appinstalled",function(){IP=null;instSai();track("instalar_concluido")});
 window.addEventListener("hashchange",route);route();
+setInterval(function(){var a=document.querySelector(".acts4");try{if(localStorage.getItem("qzfeito"))return}catch(e){}if(!a||!a.offsetParent||document.hidden)return;a.classList.remove("brilha");void a.offsetWidth;a.classList.add("brilha")},60000);
 })();
 </script>
 <script>
-var IMGS={ec3_anah:"img/27b46c1d84.jpg",ec3_sato:"img/46580a138d.jpg",ec3_hick:"img/ea1aea75a9.jpg",ec2_cinza:"img/db1058239f.jpg",ec2_bw3046:"img/06487a79a9.jpg",ec2_ookgat:"img/a457ec4720.jpg",ec2_bege:"img/13316b6cd1.jpg",ec2_vs2562:"img/92583ffb31.jpg",ec2_bw3223:"img/6337d447ea.jpg",ec2_champ:"img/df1587f5d6.jpg",ec2_vs2213:"img/89dbfe7996.jpg",ec_m_redondo:"img/51770957e9.jpg",ec_m_brow:"img/8c0df61c31.jpg",ec_m_panto:"img/66d8e31b06.jpg",ec_m_fino:"img/22e0c65f6d.jpg",ec_olhopreto:"img/cfa5ffec4f.jpg",ec_olhonude:"img/d5ef50eb22.jpg",ec_wine:"img/3563145ee3.jpg",ec_glitter:"img/6462c95925.jpg",ec_pilot:"img/ad53182e5b.jpg",ec_redazul:"img/84a4679d14.jpg",ec_retpreto:"img/8dbb344d95.jpg",ec_roxo:"img/470cc3f183.jpg",ec_bege:"img/f467c71c0a.jpg",ec_degrade:"img/c2d2a7bfe3.jpg",ec_champ:"img/91af757046.jpg",ec_taupe:"img/35e7f761c1.jpg",ec_gatcafe:"img/5fe62f16ac.jpg",ec_borb:"img/74ef5831ce.jpg",peach:"img/ae4e6e4517.jpg",cristal:"img/ae63ec2e4c.jpg",fio:"img/0c5d484284.jpg",gatinho:"img/0d9362217b.jpg",azul:"img/2562d9eaaf.jpg",preto:"img/b8775968bf.jpg",m_pretoc:"img/9b856cc828.jpg",m_fume:"img/433f0d9bde.jpg",m_choc:"img/edda06c7fe.jpg",m_azulm:"img/ccd092e1f5.jpg",m_fioret:"img/6c51d8231a.jpg",m_meioaro:"img/ceb526745c.jpg",i_tart:"img/298f0daac5.jpg",i_caram:"img/8b8930ff51.jpg",i_nevoa:"img/5b7e6a895b.jpg",i_rubi:"img/0eabc74ca4.jpg",i_geom:"img/4368d155f4.jpg",i_hexa:"img/51a8688e91.jpg",i_verde:"img/ebd4dfc331.jpg",g_vitti:"img/7e18dfff61.jpg",pi_fila_big:"img/03137e9237.jpg",pi_fila_xsret:"img/fb21b1675a.jpg",pm_fila_metal:"img/1ec03f8294.jpg",pm_fila_redondo:"img/4a381f862a.jpg",pm_fila_transp:"img/d21c93c3d9.jpg",pi_fila_xsred:"img/dd494f417f.jpg",pm_fila_dourada:"img/d063568906.jpg",p_vh_gatvinho:"img/9ce773e8df.jpg",p_vh_gattart:"img/1cb956f08b.jpg",p_vh_metalrose:"img/a6556f2721.jpg",p_vh_cristal:"img/d00e66c194.jpg",p_vh_quadvinho:"img/bd9d762d9b.jpg",em_fioazul:"img/846afbc957.jpg",g_montreal:"img/83b6fb685f.jpg",g_naomi:"img/858bcfe15b.jpg",g_guess:"img/fa7dc80481.jpg",g_guessj:"img/ac56274773.jpg",g_hickazul:"img/0a98673588.jpg",g_carmim:"img/8070d47a92.jpg",g_gap:"img/7488e86c0a.jpg",m2_cavalera:"img/6a8a628598.jpg",m2_speedo1:"img/27656c6ad2.jpg",m2_speedo2:"img/4eccc57f5d.jpg",m2_hb:"img/4574b084e7.jpg",m2_caili:"img/8288568711.jpg",m2_akira1:"img/a074526490.jpg",m2_supreme:"img/805781cdfb.jpg",m2_akira2:"img/5440563b60.jpg",m2_akira3:"img/9cff84502e.jpg",m2_akira4:"img/095e7d9797.jpg",p_vh1:"img/5fe6f9da59.jpg",p_furla:"img/6b325013f1.jpg",p_vh2:"img/b2a4d4520e.jpg",p_vh3:"img/9e1fef4d1e.jpg",p_ck:"img/9f7902e1c0.jpg",p_ckj1:"img/8631931f93.jpg",p_cavalli:"img/8f34d46e1c.jpg",p_lacoste:"img/e35fae848e.jpg",p_yalea:"img/0fb3856ff7.jpg",p_ckj2:"img/712b60a8f6.jpg",pm_rb1:"img/4b71e6fbc1.jpg",pm_fila1:"img/b9e79fbcb7.jpg",pm_rb2:"img/11b4dee8c1.jpg",pm_fila2:"img/25bac954d3.jpg",pm_rb3:"img/fa04345eba.jpg",pm_carmim:"img/258b5e1796.jpg",pm_police1:"img/8c51228430.jpg",pm_police2:"img/6263d4423e.jpg",pm_oakley:"img/9629d4b292.jpg",pm_fila3:"img/52f968511d.jpg",pf2_cav1:"img/d0c95d85da.jpg",pf2_mosch:"img/3098f54779.jpg",pf2_anima1:"img/5a7e7ab664.jpg",pf2_police:"img/91d3809a5e.jpg",pf2_anima2:"img/781df64537.jpg",pf2_vogue:"img/f7f8984735.jpg",pf2_yalea:"img/d5d5db941d.jpg",pf2_sato:"img/086ae7c06c.jpg",pf2_cav2:"img/48ee3460d3.jpg",pf2_stepper:"img/938a7d792e.jpg",if2_yalea:"img/a0d8bc02e0.jpg",if2_furla:"img/999c3077dc.jpg",if2_vh:"img/dd2c98786c.jpg",if2_guess1:"img/17a5b1d405.jpg",if2_guess2:"img/2be9891bea.jpg",if2_kipling:"img/2ffeb69751.jpg",if2_anah:"img/d8e66d542a.jpg",if2_guess3:"img/cabef616cc.jpg",if2_guess4:"img/3f38bd8ce0.jpg",if2_guess5:"img/b46c17ffba.jpg",jj_tart:"img/137521173b.jpg",jj_metal:"img/6b25629610.jpg",jj_brow1:"img/d0511c9c36.jpg",jj_brow2:"img/2effd372f8.jpg",jj_mel:"img/422aa75153.jpg",jj_azulm:"img/d9cd9ca321.jpg",jj_preto:"img/f7e6b36be4.jpg",jj_laranja:"img/ab160132f5.jpg",jj_cinza:"img/8603c2b6a5.jpg",jj_azulc:"img/1191fb2400.jpg",em_meioaro:"img/7e7422f7ca.jpg",em_supreme:"img/6c768421ec.jpg",em_aviador2:"img/5a3cc3c964.jpg",em_grafite:"img/1b45662d0c.jpg",em_aviador:"img/d9fcb7ba21.jpg",em_pc1:"img/54f04915c3.jpg",em_pc2:"img/5e544fbc2f.jpg",em_pc3:"img/e8e47ea9ad.jpg",em_pc4:"img/f9fd8ced9d.jpg",em_pc5:"img/a1507bb900.jpg",im_rbk1:"img/a13bf2670c.jpg",im_rbk2:"img/d23aac05cf.jpg",im_hb1:"img/28a1e0759c.jpg",im_hb2:"img/f7aecfb3d2.jpg",im_rbk3:"img/5fd1f93be7.jpg",im_rbk4:"img/5a6087137a.jpg",im_hb3:"img/38936a20a5.jpg",im_hb4:"img/f01d60a0cd.jpg",im_rbk5:"img/1960bf5439.jpg",im_unltd:"img/25a74c0eb6.jpg",ef_azul:"img/932b410c8c.jpg",ef_meioaro:"img/535cbecb48.jpg",ef_rose:"img/846bef33dc.jpg",ef_preto1:"img/f5e6b89146.jpg",ef_gatinho:"img/5a7035ed05.jpg",ef_poli:"img/f61beca050.jpg",ef_hexa:"img/0fba7ef2e9.jpg",ef_vinhoprata:"img/ed98c87442.jpg",ef_vinhored:"img/ca81e5dc37.jpg",ef_vinhogat:"img/760e5b6bd7.jpg",ef2_navy:"img/ccbd3b2e4a.jpg",ef2_lilas:"img/7b25aafd1d.jpg",ef2_tart:"img/1161bf21d7.jpg",ef2_mescl:"img/2782e1ceeb.jpg",ef2_balgriff:"img/4afdd4e46c.jpg",ef2_teal:"img/8a0d54dbfa.jpg",ef2_rose:"img/829c2b062f.jpg",ef2_listr:"img/9bfc6f2737.jpg",ef2_cristal:"img/1797ae9e57.jpg",ef2_vinho:"img/3897bbddda.jpg"};
+var IMGS={ec3_anah:"img/73671729a9.jpg",ec3_sato:"img/48eb6146e0.jpg",ec3_hick:"img/8c681ff88e.jpg",ec2_cinza:"img/281fd33b38.jpg",ec2_bw3046:"img/7ef82952c1.jpg",ec2_ookgat:"img/2158f80bf9.jpg",ec2_bege:"img/c2e927a8b0.jpg",ec2_vs2562:"img/2ca745881a.jpg",ec2_bw3223:"img/7856878e19.jpg",ec2_champ:"img/0f49d0a89f.jpg",ec2_vs2213:"img/9899ea8f1a.jpg",ec_m_redondo:"img/fc160a14d4.jpg",ec_m_brow:"img/a8f902000e.jpg",ec_m_panto:"img/a719b1ec61.jpg",ec_m_fino:"img/ea0cbabbfd.jpg",ec_olhopreto:"img/bce05e2e98.jpg",ec_olhonude:"img/9fc65391df.jpg",ec_wine:"img/801e951268.jpg",ec_glitter:"img/ca9b2ac785.jpg",ec_pilot:"img/ad53182e5b.jpg",ec_redazul:"img/c513992eaa.jpg",ec_retpreto:"img/57cb841bd4.jpg",ec_roxo:"img/304b8196d6.jpg",ec_bege:"img/fd26dc4fbb.jpg",ec_degrade:"img/06375a33cb.jpg",ec_champ:"img/52bd0a29f0.jpg",ec_taupe:"img/3d6b855dab.jpg",ec_gatcafe:"img/650f921777.jpg",ec_borb:"img/563ab9ca5d.jpg",peach:"img/7082f09853.jpg",cristal:"img/38b3c736e6.jpg",fio:"img/5e71e085dc.jpg",gatinho:"img/1b7e6db67f.jpg",azul:"img/0296a4ca2c.jpg",preto:"img/ec4cb323b4.jpg",m_pretoc:"img/2a6cefa587.jpg",m_fume:"img/9610429d7d.jpg",m_choc:"img/a91d6092cc.jpg",m_azulm:"img/64616fae62.jpg",m_fioret:"img/e8961d842a.jpg",m_meioaro:"img/ddd852687e.jpg",i_tart:"img/c996e772cf.jpg",i_caram:"img/9e44b8808b.jpg",i_nevoa:"img/807512365b.jpg",i_rubi:"img/c970967815.jpg",i_geom:"img/66ae4bba34.jpg",i_hexa:"img/51a8688e91.jpg",i_verde:"img/11219fabda.jpg",g_vitti:"img/2b15f8f451.jpg",pi_fila_big:"img/84961af6d1.jpg",pi_fila_xsret:"img/a2f2429f3f.jpg",pm_fila_metal:"img/3bd3680f0a.jpg",pm_fila_redondo:"img/aed7a9612c.jpg",pm_fila_transp:"img/d21c93c3d9.jpg",pi_fila_xsred:"img/b155547623.jpg",pm_fila_dourada:"img/f3a5e41df2.jpg",p_vh_gatvinho:"img/a20537c694.jpg",p_vh_gattart:"img/1c22e95fe7.jpg",p_vh_metalrose:"img/a6556f2721.jpg",p_vh_cristal:"img/d9a7321234.jpg",p_vh_quadvinho:"img/f7850c2d97.jpg",em_fioazul:"img/afddce3a67.jpg",g_montreal:"img/1f7d114299.jpg",g_naomi:"img/d79fe60586.jpg",g_guess:"img/651b99717b.jpg",g_guessj:"img/539079d9f0.jpg",g_hickazul:"img/328b615c26.jpg",g_carmim:"img/8070d47a92.jpg",g_gap:"img/404a2372cb.jpg",m2_cavalera:"img/e61b2e8a2c.jpg",m2_speedo1:"img/0eaec7044f.jpg",m2_speedo2:"img/de3294f143.jpg",m2_hb:"img/91e6f5d94f.jpg",m2_caili:"img/548e78ce50.jpg",m2_akira1:"img/1cbac3562f.jpg",m2_supreme:"img/8b2c3e7ce4.jpg",m2_akira2:"img/eee569e465.jpg",m2_akira3:"img/486a2c619e.jpg",m2_akira4:"img/22bd315bdf.jpg",p_vh1:"img/63369031bd.jpg",p_furla:"img/40d3d8b709.jpg",p_vh2:"img/f936b51fbb.jpg",p_vh3:"img/187e7bdb74.jpg",p_ck:"img/9a86d2c183.jpg",p_ckj1:"img/18168bda7e.jpg",p_cavalli:"img/cba085bbe2.jpg",p_lacoste:"img/7d801ea8af.jpg",p_yalea:"img/cc78486428.jpg",p_ckj2:"img/60c5251f27.jpg",pm_rb1:"img/7677eead08.jpg",pm_fila1:"img/efe067ca78.jpg",pm_rb2:"img/6d7f1db7e2.jpg",pm_fila2:"img/40c4eab844.jpg",pm_rb3:"img/a020c8e317.jpg",pm_carmim:"img/258b5e1796.jpg",pm_police1:"img/af4410538e.jpg",pm_police2:"img/20806c4ad4.jpg",pm_oakley:"img/90f5fc7e1f.jpg",pm_fila3:"img/82a7d2821f.jpg",pf2_cav1:"img/87a80f2c95.jpg",pf2_mosch:"img/e328bae006.jpg",pf2_anima1:"img/0e3c80dfee.jpg",pf2_police:"img/75c7aeed37.jpg",pf2_anima2:"img/357e309304.jpg",pf2_vogue:"img/2aa1fa5485.jpg",pf2_yalea:"img/d5d5db941d.jpg",pf2_sato:"img/c3dbe198d5.jpg",pf2_cav2:"img/8f0246ddab.jpg",pf2_stepper:"img/e4fc4d4659.jpg",if2_yalea:"img/88ac5554c3.jpg",if2_furla:"img/cb744abfd5.jpg",if2_vh:"img/293e4e5bd3.jpg",if2_guess1:"img/4b767d7618.jpg",if2_guess2:"img/3338e46abb.jpg",if2_kipling:"img/14c412b558.jpg",if2_anah:"img/0b879fd5e8.jpg",if2_guess3:"img/9c431d6db8.jpg",if2_guess4:"img/0fabea9a6c.jpg",if2_guess5:"img/ed49ade8ed.jpg",jj_tart:"img/c20ee5cae7.jpg",jj_metal:"img/9a756936d4.jpg",jj_brow1:"img/52b140c722.jpg",jj_brow2:"img/0e760dbbbf.jpg",jj_mel:"img/dd59b919c9.jpg",jj_azulm:"img/5343d83866.jpg",jj_preto:"img/17e125a586.jpg",jj_laranja:"img/07942ca1f7.jpg",jj_cinza:"img/84d8b978af.jpg",jj_azulc:"img/95b973e2fe.jpg",em_meioaro:"img/c20b7c0a4c.jpg",em_supreme:"img/3f1dc00058.jpg",em_aviador2:"img/02ea9938e7.jpg",em_grafite:"img/f59e825e0b.jpg",em_aviador:"img/f2eea453d5.jpg",em_pc1:"img/5407234ce2.jpg",em_pc2:"img/6d769ff3ac.jpg",em_pc3:"img/1a0e96dc9e.jpg",em_pc4:"img/7d4c441e2a.jpg",em_pc5:"img/9a2c4cb298.jpg",im_rbk1:"img/a548afc2d6.jpg",im_rbk2:"img/a4f1ef8222.jpg",im_hb1:"img/9480f3c74c.jpg",im_hb2:"img/a7b7102969.jpg",im_rbk3:"img/fba915d1e2.jpg",im_rbk4:"img/1691c5c24e.jpg",im_hb3:"img/38936a20a5.jpg",im_hb4:"img/67e82a2642.jpg",im_rbk5:"img/95025251ce.jpg",im_unltd:"img/20a1fb2356.jpg",ef_azul:"img/c39e623198.jpg",ef_meioaro:"img/e359d40c03.jpg",ef_rose:"img/4e530e04cb.jpg",ef_preto1:"img/f5e6b89146.jpg",ef_gatinho:"img/9c36cb856f.jpg",ef_poli:"img/c06f66158c.jpg",ef_hexa:"img/ee5a2e6f52.jpg",ef_vinhoprata:"img/d2e4f4292d.jpg",ef_vinhored:"img/322c73431c.jpg",ef_vinhogat:"img/760e5b6bd7.jpg",ef2_navy:"img/2685bc73cd.jpg",ef2_lilas:"img/43a6b75b83.jpg",ef2_tart:"img/807abfe9ae.jpg",ef2_mescl:"img/1e56eb7e08.jpg",ef2_balgriff:"img/4afdd4e46c.jpg",ef2_teal:"img/f112ce4396.jpg",ef2_rose:"img/db2ba0527b.jpg",ef2_listr:"img/c5e26929c6.jpg",ef2_cristal:"img/1797ae9e57.jpg",ef2_vinho:"img/c20a81aac3.jpg"};
 window.IMGS_READY=1;
 </script>
 <script>(function(){var f=function(){var x=document.getElementById("splash");if(x){x.style.transition="opacity .25s";x.style.opacity=0;setTimeout(function(){x.remove()},260)}};setTimeout(f,60);window.addEventListener("load",f);try{if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}})()</script></body>

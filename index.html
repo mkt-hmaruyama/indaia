@@ -709,6 +709,7 @@ header.hd,header.hd.claro{padding-bottom:22px}
 #tool .bonus.cup .bc1{background:#e4daf3;color:#54407c}
 #tool .bonus.cup .bc2{background:#eedccb;color:#6e4425}
 .bonus.cup .bc1{color:#6a4cc2!important}.igring img{padding:1px!important}.qtag{font-size:12.5px!important;line-height:1!important;padding:5.5px 10px 2.5px!important}.fdia{font-size:12.5px!important}.chips2 button .vant{font-size:12.5px!important}
+.acts4 .act.t4 .ico::before{content:""!important;width:13px;height:13px;top:-1px!important;right:-2px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d0454c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}.acts4 .act.t4 .ico::after{content:""!important;width:12px;height:12px;bottom:2px!important;left:-1px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9304' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style></head>
 <body><div id="splash">Ótica Indaiá<i></i></div>
 <div class="scr" id="hub"></div>
@@ -1618,7 +1619,7 @@ function hub(){window.VOLTA=0;
  var q="";CONFIG.pedidos.forEach(function(p){q+='<a class="qk" href="#pedidos" data-p="'+p.id+'">'+ico(p.ic)+esc(p.curto)+'</a>'});
   V.hub.innerHTML='<header class="hd'+(window.FACHADA&&CONFIG.fachada?' foto':'')+(CONFIG.estampa?' claro':'')+'">'+(window.ESTAMPA&&CONFIG.estampa?'<div class="hd-pat" style="background-image:url('+ESTAMPA+')"></div>':'')+(window.FACHADA&&CONFIG.fachada?'<div class="hd-img" style="background-image:url('+FACHADA+')"></div>':'')+'<div class="hd-top"><img src="'+LOGO+'" alt="'+OTICA+'"><div><b>'+OTICA+'</b><span>Guaianases</span></div><button class="lamp'+(window.LZB?'':(window.LZB=1,' pisca'))+'" id="lamp" aria-label="Dica do dia">💡<b></b></button></div><h1>'+saudacao()+'<small class="sub fd"><span class="fdia"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff7a00" d="M12 1.5l2.3 6.6 6.7 2.4-6.7 2.4L12 19.5l-2.3-6.6L3 10.5l6.7-2.4z"/><path fill="#ffb300" d="M19.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>inspire-se</span>'+fraseHTML(fraseDia())+'</small></h1>'
  +'</header>'
-  +'<div class="acts acts4'+(window.QZB?'':(window.QZB=1,' brilha'))+(window.FLUT?' flut':'')+'"><a class="act t3 qz" href="#quiz"><div class="stack" id="stk"></div><span><em class="qtag">Quiz</em><br>Descubra sua armação</span></a><a class="act t5" href="#provador">'+ico("rosto","c5")+'Provador virtual</a><a class="act t2" href="#orcamento">'+ico("orcam","c2")+'Orçamento</a><a class="act t4" href="#lembrete">'+ico("sino","c4")+'Lembrete do óculos'+(lemVence()?'<i class="lemdot"></i>':'')+'</a></div>'
+  +'<div class="acts acts4'+(window.QZB?'':(window.QZB=1,' brilha'))+(window.FLUT?' flut':'')+'"><a class="act t3 qz" href="#quiz"><div class="stack" id="stk"></div><span><em class="qtag">Quiz</em><br>Descubra sua armação</span></a><a class="act t5" href="#provador">'+ico("rosto","c5")+'Provador virtual</a><a class="act t2" href="#orcamento">'+ico("orcam","c2")+'Orçamento</a><a class="act t4" href="#lembrete">'+ico("oculosm","c4")+'Meus óculos'+(lemVence()?'<i class="lemdot"></i>':'')+'</a></div>'
  +'<h3 class="sec">Já é cliente?</h3><div class="quick">'+q+'</div>'+redesHub()+'<button class="priv-lk" id="privlk">Privacidade</button>';
  each(".qk",V.hub,function(a){a.onclick=function(){PEND=a.dataset.p}});banner();lampada();instBtn();bindRedes(V.hub);var pl=$("privlk");if(pl)pl.onclick=privAbrir}
 /* ---------- AVISO DE PRIVACIDADE (LGPD) ---------- */
@@ -1754,6 +1755,7 @@ function orcRes(){
  $("or").onclick=function(){orcamento(1)};window.scrollTo(0,0)}
 
 /* ---------- LEMBRETE DO ÓCULOS (veio do app Inajá): conta há quanto tempo a pessoa fez o óculos e salva um lembrete de ajuste na agenda do celular ---------- */
+IC.oculosm=sv('<g stroke-width="1.8"><circle cx="6.6" cy="14" r="4"/><circle cx="17.4" cy="14" r="4"/><path d="M10.6 13.4q1.4-1.1 2.8 0M2.6 13.6 4.4 8.6M21.4 13.6l-1.8-5"/></g>');
 IC.sino=sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>');
 IC.lua=sv('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>');
 var LEM=[["m3","Faz pouquinho","Menos de 6 meses",3,"brilho","c2"],["m9","Uns meses","De 6 meses a 1 ano",9,"relogio","c3"],["m18","Mais de 1 ano","De 1 a 2 anos",18,"cal","c4"],["m30","Faz tempo","Mais de 2 anos",30,"relogio","c1"]];
@@ -1762,7 +1764,7 @@ function mesesDesde(t){return Math.max(0,Math.round((Date.now()-t)/(30.44*864e5)
 function idadeTxt(m){return m<12?m+(m==1?" mês":" meses"):Math.floor(m/12)+(m<24?" ano":" anos")+(m%12?" e "+(m%12)+(m%12==1?" mês":" meses"):"")}
 function lemVence(){var d=lemDados();return !!(d&&d.lembrar&&Date.now()>=d.lembrar&&!d.avisoX)}
 function lembrete(){var d=lemDados();if(d&&!window.LEM_MUDA)return lemRes();window.LEM_MUDA=0;
- var h=top("Lembrete do óculos")+'<div class="pad"><h2 class="q">Quando você fez o seu óculos?</h2><p class="mini" style="text-align:left;margin:-6px 4px 16px">A gente te lembra na hora certa de cuidar dele.</p><div class="grid2 og">'
+ var h=top("Meus óculos")+'<div class="pad"><h2 class="q">Quando você fez o seu óculos?</h2><p class="mini" style="text-align:left;margin:-6px 4px 16px">A gente te lembra na hora certa de cuidar dele.</p><div class="grid2 og">'
  +LEM.map(function(o){return '<button class="big" data-v="'+o[0]+'">'+ico(o[4],o[5])+'<b>'+o[1]+'</b><small>'+o[2]+'</small></button>'}).join("")+'</div></div>';
  V.tool.innerHTML=h;$("bk").onclick=function(){location.hash="inicio"};
  each("[data-v]",V.tool,function(b){b.onclick=function(){b.classList.add("on");var o=LEM.filter(function(x){return x[0]==b.dataset.v})[0];
@@ -1770,7 +1772,7 @@ function lembrete(){var d=lemDados();if(d&&!window.LEM_MUDA)return lemRes();wind
 function lemRes(){var d=lemDados();if(!d){window.LEM_MUDA=1;return lembrete()}var m=mesesDesde(d.feito),dias=Math.round((Date.now()-d.feito)/864e5),venc=lemVence();
  var t=m<6?["Tá novinho!<span class=\"lemsp\"><i>✦</i><i>✦</i><i>✦</i></span>","","Cuida com carinho que a gente te lembra na hora certa."]:m<12?["Hora de um carinho 💛","","Uma passadinha na loja e ele fica como novo."]:["Ele merece um cuidado 💛","","Uma passadinha na loja e ele fica como novo."];
  var msg=function(){return "Oi, Indaiá Guaianases! Meu óculos já tem uns "+idadeTxt(m)+" e queria passar na loja pra uma limpeza e um ajuste."};
- V.tool.innerHTML=top("Lembrete do óculos")+'<div class="pad"><div class="res2 lemres"><div class="s" style="margin:0">Seu óculos já te acompanhou por</div><div class="n"><span id="cnt">0</span> <small>'+(dias==1?"dia":"dias")+'</small></div><div class="s">mais ou menos '+idadeTxt(m)+'</div><h3>'+t[0]+'</h3>'+(window.LEMV=='txt'?'<p>'+t[2]+'</p>':'<div class="lemck"><small>'+(m<6?'Pra ele continuar novinho:':'No ajuste a gente faz:')+'</small>'+(m<6?['Limpar com o paninho','Tirar com as duas mãos','Guardar no estojo']:['Limpeza das lentes','Ajuste da armação','Aperto dos parafusos','Olhada nas plaquetas']).map(function(x,i){return '<span style="animation-delay:'+(1+i*.5)+'s"><i>✓</i>'+x+'</span>'}).join('')+'</div>')+'</div>'
+ V.tool.innerHTML=top("Meus óculos")+'<div class="pad"><div class="res2 lemres"><div class="s" style="margin:0">Seu óculos já te acompanhou por</div><div class="n"><span id="cnt">0</span> <small>'+(dias==1?"dia":"dias")+'</small></div><div class="s">mais ou menos '+idadeTxt(m)+'</div><h3>'+t[0]+'</h3>'+(window.LEMV=='txt'?'<p>'+t[2]+'</p>':'<div class="lemck"><small>'+(m<6?'Pra ele continuar novinho:':'No ajuste a gente faz:')+'</small>'+(m<6?['Limpar com o paninho','Tirar com as duas mãos','Guardar no estojo']:['Limpeza das lentes','Ajuste da armação','Aperto dos parafusos','Olhada nas plaquetas']).map(function(x,i){return '<span style="animation-delay:'+(1+i*.5)+'s"><i>✓</i>'+x+'</span>'}).join('')+'</div>')+'</div>'
  +waBtn("la","Quero fazer um ajuste")
  +'<button class="btn lemsino'+(d.lembrar&&!venc?" ligado":"")+'" id="ln">'+IC.sino+(d.lembrar&&!venc?"Lembrete ligado":"Me lembrar daqui a 6 meses")+'</button>'
  +'<button class="btn txt" id="lt">Mudar a data</button></div>';
